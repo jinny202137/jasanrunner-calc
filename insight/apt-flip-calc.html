@@ -302,6 +302,7 @@ tr.b td{font-weight:800}
       <tr><th colspan="3">① 물건 정보 <small>· 만원</small></th></tr>
       <tr class=""><td class="k">감정가</td><td class="v in"><input id="appr" type="number" value=""></td><td class="n"></td></tr>
       <tr class=""><td class="k">현재 최저가</td><td class="v in"><input id="minP" type="number" value=""></td><td class="n"></td></tr>
+      <tr class=""><td class="k">입찰일</td><td class="v in"><input id="bidDate" type="date" value=""></td><td class="n" id="bidDateN" style="white-space:nowrap">매각기일</td></tr>   <!-- 12/2 대표님: 빌라·다가구와 같게 -->
       <tr class=""><td class="k">최저가율</td><td class="v" id="oMinR">–</td><td class="n" id="oMinRN">감정가 대비</td></tr>
       <tr class=""><td class="k">대지면적 (㎡)</td><td class="v in"><input id="land" type="number" step="0.01" value=""></td><td class="n">대지권 면적</td></tr>   <!-- 11/30 대표님 -->
       <tr class=""><td class="k">전용면적 (㎡)</td><td class="v in"><input id="area" type="number" step="0.01" value="58.14"></td><td class="n"></td></tr>
@@ -738,7 +739,7 @@ tr.b td{font-weight:800}
   <p class="h">2. 물건 정보 넣기 — '경매 정보 붙여 넣기'</p>
   <p>· 경매 사이트(지지옥션 등) 물건 화면 글자를 전부 복사(Ctrl+A → Ctrl+C)해 붙여 넣고 '글자 읽기'를 누르면 사건번호·주소·면적·층·낙찰가·공시가격이 채워집니다. 채운 뒤에도 노란 칸은 고칠 수 있습니다.</p>
   <p class="h">3. 계산기 탭 — 위에서부터 차례로</p>
-  <p>· ① 물건 정보: 감정가·최저가·전용면적·해당 층(지층 = -1)·지역·공시가격. 지역과 공시가격으로 취득세 중과와 대출 규정이 정해집니다.</p>
+  <p>· ① 물건 정보: 감정가·최저가·입찰일(잔금 예상 = 입찰일 + 14일 허가 + 30일)·전용면적·해당 층(지층 = -1)·지역·공시가격. 지역과 공시가격으로 취득세 중과와 대출 규정이 정해집니다.</p>
   <p>· ② 투자 포지션: CASE 1 무주택 개인 매매사업자 · CASE 2 다주택 개인 매매사업자 · CASE 3 법인 매매사업자 중 고릅니다. CASE 2는 지금 가진 주택 수(이 물건 빼고)를 넣고, CASE 1·2는 파는 해 다른 소득(연봉)을 넣습니다. 고른 CASE에 따라 취득세·대출·팔 때 세금이 바뀌고, 맨 아래 줄에 요약이 나옵니다. '내 조건 고정'을 켜면 새 물건에도 이 값이 기본으로 들어갑니다.</p>
   <p>· ③ 입찰 조건: 내 입찰가(낙찰가), 예상 매도가, 보유기간(개월). 예상 매도가 옆 '추천 ○ ▸ 넣기'를 누르면 '매도가 분석' 탭의 추천 금액이 들어갑니다.</p>
   <p>· ④ 대출: ① 감정가 기준(감정가 × 비율 − 소액보증금 × (방 개수 − 3) · MCI 보험으로 방 3개까지는 안 뺌 · 방빼기 '없음'이면 0원)과 ② 낙찰가 기준(낙찰가 × 80% · 규정이 0%면 0%) 중 낮은 금액. 비율은 CASE·지역·실거주·생애최초에 맞춘 규정값이 먼저 들어갑니다(매매사업자는 수도권·규제지역 0%). 대출 비율과 규정은 은행마다 다르니 입찰 전에 꼭 전문 대출사와 상담하세요.</p>
@@ -759,7 +760,7 @@ tr.b td{font-weight:800}
   <p>· ② 실거래가 기준 (디스코): 넣는 방법 두 가지 — <b>2-A 지도 한 번에 모으기</b>(수집 범위 좁게 약 10분 · 보통 약 30분 · 넓게 약 1시간 — '수집 범위 보기'에 그림) · <b>2-B 건물 골라 넣기</b>(디스코에서 건물을 누르고 즐겨찾기 <b>④건물실거래</b> → Ctrl+V). 둘 다 '디스코 수집 상세'에 쌓이고(같은 거래는 한 번만), 비교 범위(준공 · 전용 · 지하층 · 엘베 전체/있는/없는 · 총 ○층 이상 건물 제외 · 동네 · 매매 ○년 이후)에 맞는 거래만 노란색 → '매도가 계산에 쓰는 실거래'로 넘어갑니다. 같은 집(건물·층·전용)은 가장 최근 거래만 씁니다.</p>
   <p>· 수강생: 2-A는 <b>꼭 계산기 버튼으로 디스코를 여세요</b> — 열린 디스코 창에서 즐겨찾기 <b>③지도모으기</b>를 누르면 진행 상황과 '지금까지 모은 것 넣기'가 계산기에 뜹니다. 수집 범위를 넓힌다고 정확해지지는 않습니다(다른 생활권이 섞임 → '동네'로 거르기).</p>
   <p>· 층 보정: 이 물건이 지하·반지층이면 지상층 실거래를 '층 보정 ○%'만큼 낮춰 비교합니다(지하 거래는 0%). 거래마다 칸에 직접 써도 됩니다.</p>
-  <p>· 시점수정: 매도가 계산에 쓰는 실거래로 시세 추세선을 그려, 거래 뒤 지금까지 오른(내린) 만큼 자동으로 더합니다(3건 이상 · 기간 1년 반 이상일 때). 감정평가서 시점수정치처럼 아는 값이 있으면 칸에 직접 쓰세요.</p>
+  <p>· 시점수정: 디스코로 모은 주변 실거래 전체(중복 신고·지하 뺌)로 시세 추세선을 그려, 거래 뒤 지금까지 오른(내린) 만큼 자동으로 더합니다(8건 이상 · 기간 1년 반 이상일 때 · 모자라면 매도가 계산에 쓰는 실거래 5건 이상일 때만). 비교 거래 2~3건만으로 그리면 한 건 때문에 추세가 뒤집힐 수 있어서입니다. 감정평가서 시점수정치처럼 아는 값이 있으면 칸에 직접 쓰세요.</p>
   <p class="h">7. '추천 매도가' · 디스코 건축물현황 · 즐겨찾기</p>
   <p>· ① 네이버 매물 기준 = 포함된 매물의 전용 평당가 중앙값 × 이 물건 전용 평 × (1 − 호가 할인). 호가 할인은 추천 칸 ① 안의 노란 칸(보통 5~10%).</p>
   <p>· ② 실거래가 기준 = 포함된 실거래의 ㎡당(층 보정·시점수정 반영) 중앙값 × 이 물건 전용㎡. 평균값은 참고로 아래에 보여 줍니다.</p>
@@ -866,7 +867,7 @@ const SAMPLE_ASK=`# 네이버 부동산 23평(전용 58㎡) 매매 매물 · 202
 503	11/15	남	7300	올수리	2026-09-16	내부리모델링, 즉시입주
 512	3/15	남	7500	올수리	2026-09-18	샷시·내부 전체 리모델링, 베란다 확장
 503	15/15	남	7500	올수리	2026-09-14	탑층, 샷시 포함 전체 리모델링`;
-const IDS=['land','bElev','bPark','bUnits','cGongsi','cRegion','cOwn','govPlan','liveLoan','firstHome','ltvIn','bidLtv','bang','bangV','rooms','appr','minP','sellIn','evict','repair','capex','regR','legal','rate','holdM','preR','preMon','bldR','repP','repF','areaMin','areaMax','quickBasis','dirDisc','otherInc','asks','subCond','caseIn','caseNoIn','addrIn','area','floor','top','dir','cond','raw','months','baseDir','exDirect','exCancel','f1','f2','ftop','d1','d2','d3','dongDir','trend','q','extra','bid','acq','other','saleBasis','target'];
+const IDS=['bidDate','land','bElev','bPark','bUnits','cGongsi','cRegion','cOwn','govPlan','liveLoan','firstHome','ltvIn','bidLtv','bang','bangV','rooms','appr','minP','sellIn','evict','repair','capex','regR','legal','rate','holdM','preR','preMon','bldR','repP','repF','areaMin','areaMax','quickBasis','dirDisc','otherInc','asks','subCond','caseIn','caseNoIn','addrIn','area','floor','top','dir','cond','raw','months','baseDir','exDirect','exCancel','f1','f2','ftop','d1','d2','d3','dongDir','trend','q','extra','bid','acq','other','saleBasis','target'];
 const KEY='apt-exit-sim-v6';
 window.addEventListener('beforeunload',()=>{try{save()}catch(e){}});function save(){try{const o={};IDS.forEach(i=>{const e=$(i);o[i]=e.type==='checkbox'?e.checked:e.value});localStorage.setItem(KEY,JSON.stringify(o))}catch(e){}}
 function load(){
@@ -1288,6 +1289,13 @@ function parseAuction(t){
   m=t.match(/최저(?:가|매각가격)?\s*\n?\s*([\d,]{7,})\s*원/); if(m)o.min=won(m[1]);
   m=t.match(/(?:매각가|낙찰가)\s*\n?\s*([\d,]{7,})\s*원/); if(m)o.sold=won(m[1]);
   m=t.match(/공시\s*(?:가격|가)\s*\n?\s*([\d,]{7,})\s*원/); if(m)o.gongsi=won(m[1]);
+  { // 12/2 대표님: 입찰일 — 빌라 계산기와 같은 규칙 (낙찰된 화면 = 낙찰일 · 지난 기일이면 다음예정 · 매각기일)
+    const ymd=d=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`,dt=(y,mo,d)=>new Date((y.length===2?'20'+y:y)+'-'+mo+'-'+d),today=new Date(new Date().toDateString());
+    const nx=t.match(/다음\s*예정\s*\n?\s*(\d{2,4})\.(\d\d)\.(\d\d)/),sd=t.match(/매각\s*기일\s*\n?\s*(\d{2,4})\.(\d\d)\.(\d\d)/),sl=t.match(/(\d{4})\.(\d\d)\.(\d\d)\s*\(\d\d:\d\d\)\s*[\d,]{7,}\s*원\s*\d+(?:\.\d+)?\s*%\s*(?:-\s*\d+\s*%\s*)?매각(?!\s*(?:가|기일|과정))/);
+    if(sl&&o.sold)o.bidDate=ymd(dt(sl[1],sl[2],sl[3]));
+    else if(nx&&sd&&dt(sd[1],sd[2],sd[3])<today&&dt(nx[1],nx[2],nx[3])>=today)o.bidDate=ymd(dt(nx[1],nx[2],nx[3]));
+    else if(sd)o.bidDate=ymd(dt(sd[1],sd[2],sd[3]));
+  }
   m=t.match(/전용\s*\n?\s*([\d.]+)\s*㎡/)||t.match(/건물\s*면적\s*\n?\s*([\d.]+)\s*㎡/); if(m)o.area=Number(m[1]);
   // 11/30 대표님: 대지권(대지지분) 면적 — '대지권 1,234㎡ 중 23.45㎡'면 뒤의 지분
   m=t.match(/대지\s*권[^\n]{0,60}?중\s*([\d.,]+)\s*㎡/)||t.match(/대지\s*(?:권|지분)\s*(?:면적)?\s*[:：]?\s*\n?\s*([\d.,]+)\s*㎡/); if(m)o.land=Number(m[1].replace(/,/g,''));
@@ -1309,7 +1317,7 @@ $('auAdd').addEventListener('click',()=>{const o=parseAuction($('auPaste').value
   if(o.area){put('area',o.area,'전용면적');$('areaMin').value=$('areaMax').value=o.area}
   put('land',o.land,'대지권 면적'); put('floor',o.floor,'해당 층'); put('top',o.top,'동 최고층');
   const b=o.sold||o.min; if(b)put('bid',Math.round(b/10000),(o.sold?'낙찰가(매각가 ':'낙찰가(최저가 ')+Math.round(b/10000).toLocaleString('ko-KR')+'만)');
-  if(o.appr)put('appr',Math.round(o.appr/10000),'감정가'); if(o.min)put('minP',Math.round(o.min/10000),'최저가');
+  if(o.appr)put('appr',Math.round(o.appr/10000),'감정가'); if(o.min)put('minP',Math.round(o.min/10000),'최저가'); put('bidDate',o.bidDate,o.sold?'입찰일(낙찰일)':'입찰일'); bdNote();
   if(o.gongsi)put('cGongsi',Math.round(o.gongsi/10000),'공시가격');else {$('cGongsi').value='';$('cGongsi').dataset.auto='1'}
   if(!o.gongsi&&o.addr)gsLook(o.addr);
   if(o.region){put('cRegion',o.region,'물건 위치');if(o.region==='metroN')got.push('(경기 규제지역 15곳이면 직접 바꾸세요)')}
@@ -1390,6 +1398,7 @@ const unsavedWork=()=>{if(SNAP!==null&&snapOf()!==SNAP)return true;const it=curN
 $('saved').onchange=()=>{const x=sv()[+$('saved').value];if($('saved').value===''||!x)return;
   if(unsavedWork()&&!confirm('지금 화면에 저장하지 않은 내용(계산기 칸·매도가 분석)이 있습니다.\n저장하지 않고 다른 물건을 불러오면 사라집니다. 그래도 불러올까요?\n(취소 → [이 물건 저장]을 먼저 누르세요)')){const k=curNm?sv().findIndex(y=>y.name===curNm):-1;$('saved').value=k>=0?String(k):'';return}
   if(window.VILLA&&VILLA.set&&x.o._vmk!==undefined)VILLA.set(x.o._vmk);setCur(x.name);   // 예전 저장본(매도가 분석 없음)은 지금 분석을 지우지 않는다
+  if(!('bidDate' in x.o))$('bidDate').value='';   // 12/2: 입찰일 칸 생기기 전 저장본
   Object.entries(x.o).forEach(([i,v])=>{const e=$(i);if(e){if(e.type==='checkbox')e.checked=v;else e.value=v}});
   const b=document.querySelector(`.cbtn[data-c="${x.o._c||1}"]`);if(b)b.click();run();takeSnap();say('불러왔습니다');};
 $('bDel').onclick=()=>{const k=$('saved').value;if(k===''){say('지울 물건을 먼저 고르세요');return}const a=sv();askYN(`<b>${escYN(a[+k].name)}</b>`,'최종으로 삭제할까요?','예, 삭제').then(y=>{if(!y)return;const D=getDel();D[a[+k].name]=Date.now();localStorage.setItem(DKEY,JSON.stringify(D));a.splice(+k,1);svPut(a);svList();say('지웠습니다');})};   // 12/01 점검: 규칙 10 — askYN '최종으로 삭제할까요?'
@@ -1410,7 +1419,7 @@ $('fixPos').onchange=e=>{const on=e.target.checked,v={c:+((document.querySelecto
   FIX=on?{on:true,v,ts:Date.now()}:{on:false,v:FIX.v||{},ts:Date.now()};fixPut();say(on?'내 조건 고정 — 새 물건에 지금 ② 조건이 뜹니다':'고정 풀림 — 새 물건은 ② 칸을 그대로 둡니다')};
 (async()=>{const k=fTok();if(!k)return;try{const R=await(await fetch('/api/calc-saves?c='+FIXC,{headers:{'X-Sakku-Token':k}})).json();const f=R&&R.fix;
   if(f&&(f.ts||0)>(FIX.ts||0)){FIX=f;try{localStorage.setItem(FKEY,JSON.stringify(FIX))}catch(e){}$('fixPos').checked=!!FIX.on}else if(FIX.ts)fixPut()}catch(e){}})();
-$('bNew').onclick=()=>{if(unsavedWork()&&!confirm('지금 화면에 저장하지 않은 내용(계산기 칸·매도가 분석)이 있습니다.\n새 물건으로 바꾸면 사라집니다. 그래도 바꿀까요?'))return;setCur('');if(window.VILLA&&VILLA.set)VILLA.set('');['appr','minP','sellIn','evict','repair','capex','caseIn','caseNoIn','addrIn','bid','auPaste','land','area','areaMin','areaMax','floor','top','dirDisc','other','cGongsi','ltvIn','bangV'].forEach(i=>{const e=$(i);if(e)e.value=''});['rate','holdM','rooms','regR','preR','preMon','target','bldR','repP','repF','otherInc'].forEach(i=>{const e=$(i);if(e)e.value=e.defaultValue||''});$('capex').value=0;['govPlan'].forEach(i=>{const e=$(i);if(e){const o=[...e.options].find(x=>x.defaultSelected)||e.options[0];if(o)e.value=o.value}});/* 12/01 점검: 처음 화면 기본값으로 (금리·보유기간·방 개수·등기율·중도상환·목표·공사비 0) */$('bidLtv').value=80;$('bang').value='있음';$('evict').value=200;$('repair').value=0;$('legal').value=80;$('raw').value='';$('asks').value='';$('saved').value='';fixApplyF();run();takeSnap();say('새 물건 — ①부터 넣어 주세요');};
+$('bNew').onclick=()=>{if(unsavedWork()&&!confirm('지금 화면에 저장하지 않은 내용(계산기 칸·매도가 분석)이 있습니다.\n새 물건으로 바꾸면 사라집니다. 그래도 바꿀까요?'))return;setCur('');if(window.VILLA&&VILLA.set)VILLA.set('');['appr','minP','bidDate','sellIn','evict','repair','capex','caseIn','caseNoIn','addrIn','bid','auPaste','land','area','areaMin','areaMax','floor','top','dirDisc','other','cGongsi','ltvIn','bangV'].forEach(i=>{const e=$(i);if(e)e.value=''});['rate','holdM','rooms','regR','preR','preMon','target','bldR','repP','repF','otherInc'].forEach(i=>{const e=$(i);if(e)e.value=e.defaultValue||''});$('capex').value=0;['govPlan'].forEach(i=>{const e=$(i);if(e){const o=[...e.options].find(x=>x.defaultSelected)||e.options[0];if(o)e.value=o.value}});/* 12/01 점검: 처음 화면 기본값으로 (금리·보유기간·방 개수·등기율·중도상환·목표·공사비 0) */$('bidLtv').value=80;$('bang').value='있음';$('evict').value=200;$('repair').value=0;$('legal').value=80;$('raw').value='';$('asks').value='';$('saved').value='';fixApplyF();run();takeSnap();say('새 물건 — ①부터 넣어 주세요');};
 $('bReset').onclick=()=>{if(!confirm('개봉동 예시를 띄울까요? (지금 입력은 지워지고, 저장한 물건은 그대로)'))return;clearTimeout(autoT);setCur('');try{localStorage.removeItem('aptflip_curnm');localStorage.removeItem(KEY);sessionStorage.setItem('aptflip_ex','1')}catch(e){}location.reload();};   // 11/28 사고: 예시가 고른 물건(사건번호·주소가 예시와 같음)에 저절로 저장돼 오늘 매도가 분석을 덮었다 → 예시를 띄울 때는 고른 물건을 놓는다
 // 11/28 대표님: 빌라 계산기처럼 내려받을 것을 고른다 — 지금 화면·저장한 물건 여러 개 → 물건마다 [계산기]·[매도가 분석]·[실거래가 분석] + 2개 이상이면 맨 앞 '조건 비교'
 $('bXl').onclick=()=>{
@@ -1552,7 +1561,12 @@ function mainRender(){
   if(window.FLIPMSG)window.FLIPMSG();
 }
 window.acqAuto=acqAuto;window.mainRender=mainRender;   // 12/01 점검: 안내 줄(cMsg)·매도가 분석에서 씀
-['appr','minP','sellIn','evict','repair','capex','regR','legal','rate','holdM','preR','preMon','bid','cRegion','cGongsi','cOwn','target','otherInc','govPlan'].forEach(i=>$(i).addEventListener('input',()=>{save();mainRender();drawAnswer()}));   // 이자가 바뀌면 결론 칸도 다시 (기타 비용을 먼저 새로 계산)
+['appr','minP','sellIn','evict','repair','capex','regR','legal','rate','holdM','preR','preMon','bid','cRegion','cGongsi','cOwn','target','otherInc','govPlan'].forEach(i=>$(i).addEventListener('input',()=>{save();mainRender();drawAnswer()}));
+// 12/2 대표님: 입찰일 → 잔금 예상 (입찰 + 14일 허가 + 30일) · 매도 예상 (잔금 + 보유기간)
+function bdNote(){const v=$('bidDate').value,N=$('bidDateN');if(!N)return;if(!/^\d{4}-\d\d-\d\d$/.test(v)){N.textContent='매각기일';return}
+  const f=d=>`${d.getFullYear()}.${d.getMonth()+1}.${d.getDate()}`,p=new Date(new Date(v+'T00:00').getTime()+44*864e5),s=new Date(p);s.setMonth(s.getMonth()+(+$('holdM').value||0));
+  N.textContent=`잔금 예상 ${f(p)}`;N.title=`입찰 + 14일 허가 + 30일 = 잔금 예상 · 잔금 + 보유기간 = 매도 예상 ${s.getFullYear()}년 ${s.getMonth()+1}월`}
+['bidDate','holdM'].forEach(i=>$(i).addEventListener('input',()=>{save();bdNote()}));$('bidDate').addEventListener('change',()=>{save();bdNote()});setTimeout(bdNote,0);   // 이자가 바뀌면 결론 칸도 다시 (기타 비용을 먼저 새로 계산)
 ['ltvIn','bidLtv','bang','bangV','rooms'].forEach(i=>$(i).addEventListener('change',()=>{save();mainRender();drawAnswer()}));   // 11/26 대출 두 칸
 // 11/28 대표님: ②투자 포지션·③입찰 조건만 빼고 긴 칸에 접기/펼치기 — 접으면 굵은 합계 줄만 남김 (다가구·빌라와 같게)
 (()=>{const FOLDS={'①':'f1','④':'f4','⑤':'f5','⑥':'f6'};let F={};try{F=JSON.parse(localStorage.getItem('aptflip_fold')||'{}')||{}}catch(e){}
@@ -2014,12 +2028,19 @@ const faAuto = (m, d) => flB(m.floor) && !dealB(d) ? -(m.fdisc === undefined || 
 const faOf = (m, d) => (d.fa !== undefined && d.fa !== null && d.fa !== "") ? +d.fa : faAuto(m, d);
 function dealTime(m) {
   const T0 = new Date(), now = T0.getFullYear() + T0.getMonth() / 12;
-  const pts = (m.deals || []).filter(d => d.p && d.a && dTime(d.d)), ts = pts.map(d => dTime(d.d)), span = ts.length ? Math.max(...ts) - Math.min(...ts) : 0;
+  // 12/2 대표님(다가구 2409에서 발견): 비교 거래 2~3건만으로 추세를 그리면 한 건 때문에 추세가 뒤집힌다 → 세 계산기 모두 디스코로 모은 주변 실거래 전체(중복 신고·아파트·지하 뺌)로 그린다 · 8건 이상 · 기간 1년 반 이상
+  //   주변 실거래가 모자라면 매도가 계산에 쓰는 실거래가 5건 이상일 때만, 아니면 0%
+  const all = [], own = [];
+  try { rtRows(S.rt || {}).forEach(b => { if (/아파트/.test(b.name)) return; b.trades.forEach(t => { const x = dTime(t.date); if (!t.dup && t.price > 0 && t.ex > 0 && x && !/^-|지하|B\d/.test(t.floorHo)) all.push({t: x, y: Math.log(t.price / t.ex)}); }); }); } catch (e) {}
+  (m.deals || []).forEach(d => { const x = dTime(d.d); if (!(d.p && d.a && x)) return; const q = {t: x, y: Math.log(d.p / d.a * (1 + faOf(m, d) / 100))}; own.push(q); if (!(d.src === "rt" || / · 디스코$/.test(d.n || ""))) all.push(q); });
+  const spanOf = P => P.length ? Math.max(...P.map(q => q.t)) - Math.min(...P.map(q => q.t)) : 0;
+  let P = [], src = "";
+  if (all.length >= 8 && spanOf(all) >= 1.5) { P = all; src = "주변 실거래 전체"; } else if (own.length >= 5 && spanOf(own) >= 1.5) { P = own; src = "매도가 계산 실거래"; }
   let b = 0;
-  if (pts.length >= 3 && span >= 1.5) { const ys = pts.map(d => Math.log(d.p / d.a * (1 + faOf(m, d) / 100))), mx = ts.reduce((a, x) => a + x, 0) / ts.length, my = ys.reduce((a, y) => a + y, 0) / ys.length;
-    b = ts.reduce((a, x, i) => a + (x - mx) * (ys[i] - my), 0) / ts.reduce((a, x) => a + (x - mx) ** 2, 0); b = Math.max(Math.log(0.9), Math.min(Math.log(1.15), b)); }
-  const auto = d => { const t = dTime(d.d); return t ? Math.round((Math.exp(b * Math.max(0, now - t)) - 1) * 1000) / 10 : 0; };
-  return {g: Math.round((Math.exp(b) - 1) * 1000) / 10, n: pts.length, y0: ts.length ? Math.floor(Math.min(...ts)) : 0, y1: ts.length ? Math.floor(Math.max(...ts)) : 0, auto, ta: d => { const s = taSet(d); return s !== null ? s : auto(d); }};
+  if (P.length) { const mx = P.reduce((a, q) => a + q.t, 0) / P.length, my = P.reduce((a, q) => a + q.y, 0) / P.length;
+    b = P.reduce((a, q) => a + (q.t - mx) * (q.y - my), 0) / P.reduce((a, q) => a + (q.t - mx) ** 2, 0); b = Math.max(Math.log(0.9), Math.min(Math.log(1.15), b)); }
+  const auto = d => { const t = dTime(d.d); return t ? Math.round((Math.exp(b * Math.max(0, now - t)) - 1) * 1000) / 10 : 0; }, ts = P.map(q => q.t);
+  return {g: Math.round((Math.exp(b) - 1) * 1000) / 10, n: P.length, src, y0: ts.length ? Math.floor(Math.min(...ts)) : 0, y1: ts.length ? Math.floor(Math.max(...ts)) : 0, auto, ta: d => { const s = taSet(d); return s !== null ? s : auto(d); }};
 }
 function mkCalc() {
   const m = MK(), tp = (m.area || 0) / PY, med = a => { const s = a.slice().sort((x, y) => x - y), n = s.length; return n ? (n % 2 ? s[(n - 1) / 2] : (s[n / 2 - 1] + s[n / 2]) / 2) : 0; };
@@ -2179,7 +2200,7 @@ function mkRender() {
   const DT = dealTime(m);   // 11/26 대표님: 최신 거래가 위, 과거는 아래 (시점 없는 줄은 맨 아래)
   mkDeal.innerHTML = `<div style="font-weight:700;font-size:16px;color:#1d3a64;margin:14px 0 6px">매도가 계산에 쓰는 실거래 <small style="font-weight:400;color:var(--sub)">· 위 디스코 수집에서 ✔ 거래가 자동으로 들어오고, 감정평가서 거래사례·국토부 실거래는 직접 추가</small></div>` +
     `<div class="sub" style="margin:0 0 6px;display:flex;gap:8px;align-items:center;flex-wrap:wrap"><b style="color:#1d3a64">층 보정</b> <input data-mk="fdisc" value="${m.fdisc === undefined ? 10 : esc(m.fdisc)}" style="width:52px;text-align:center;background:var(--yel);border:1px solid #d9c98a;border-radius:4px;padding:1px 4px">% <span>${flB(m.floor) ? `· 이 물건 ${esc(m.floor)}층(지하) → <b>지상층 거래를 이만큼 낮춤</b>, 지하 거래는 0%` : "· 이 물건이 지상층이라 적용 안 함 (지하·반지층 물건일 때 지상층 거래를 낮춤)"}</span></div>` +
-    `<div class="sub" style="margin:0 0 6px">시점수정 = 아래 실거래로 그린 시세 추세선 ${DT.n >= 3 && DT.g ? `<b>연 ${DT.g > 0 ? "+" : ""}${DT.g}%</b> (${DT.n}건 · ${DT.y0}~${DT.y1}년)` : "<b>계산 안 됨</b> — 거래 3건 이상 · 기간 1년 반 이상이어야 계산(그 전엔 0%)"} · 거래 뒤 지금까지 오른 만큼 자동으로 더함 · 칸에 숫자를 쓰면 그 값(감정평가서 시점수정치 등), 지우면 다시 자동</div>` +
+    `<div class="sub" style="margin:0 0 6px">시점수정 = 시세 추세선 ${DT.src ? `<b>연 ${DT.g > 0 ? "+" : ""}${DT.g}%</b> (${DT.src} ${DT.n}건 · ${DT.y0}~${DT.y1}년)` : "<b>계산 안 됨</b> — 주변 실거래 8건 이상(또는 아래 실거래 5건 이상) · 기간 1년 반 이상이어야 계산(그 전엔 0%)"} · 거래 뒤 지금까지 오른 만큼 자동으로 더함 · 칸에 숫자를 쓰면 그 값(감정평가서 시점수정치 등), 지우면 다시 자동</div>` +
     `<div class="wide"><table class="c" style="min-width:620px"><tr><th>사례</th><th style="width:90px">거래가</th><th style="width:80px">전용(㎡)</th><th style="width:70px" title="거래된 층 / 건물 총층">층/총층</th><th style="width:70px">준공</th><th style="width:80px;white-space:nowrap">준공 차이</th><th style="width:80px">거래 시점</th><th style="width:96px" title="이 물건이 지하면 지상층 거래를 낮춤 · 지하 거래는 0 — 비우면 자동">층 보정(%)</th><th style="width:100px" title="거래 뒤 지금까지 시세가 오른(내린) 만큼 — 비우면 자동">시점수정(%)</th><th style="width:90px">㎡당(수정)</th><th style="width:90px">평당(수정)</th><th style="width:90px" title="㎡당(수정) × 이 물건 전용면적">면적 보정가</th><th style="width:40px"></th></tr>` +
     m.deals.map((d, i) => `<tr><td><input class="l" data-di="${i}" data-f="n" value="${esc(d.n)}"></td><td><input data-di="${i}" data-f="p" value="${d.p || ""}"></td><td><input data-di="${i}" data-f="a" value="${d.a || ""}"></td><td><input data-di="${i}" data-f="fl" value="${esc(d.fl || "")}" style="text-align:center"></td><td><input data-di="${i}" data-f="y" value="${d.y || ""}" style="text-align:center"></td><td>${d.y && m.year ? (d.y - m.year > 0 ? "+" : "") + (d.y - m.year) + "년" : "-"}</td>` +   /* 11/30 대표님: 네이버 표처럼 준공 차이 */
       (() => { const set = taSet(d), ta = DT.ta(d), fa = faOf(m, d), fset = d.fa !== undefined && d.fa !== null && d.fa !== "", k = (1 + fa / 100) * (1 + ta / 100), sg = v => (v > 0 ? "+" : "") + v;
