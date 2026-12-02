@@ -282,7 +282,7 @@ body a.btn{font-size:16px!important}   /* 12/1 점검: 즐겨찾기 버튼 ①~�
     <p>· ① 물건 정보: 주거 면적·근린생활시설 면적은 건축물대장의 용도별 면적(근생이 없으면 0). 85㎡ 넘는 가구가 있으면 그 면적을 넣습니다(농어촌특별세). 대지 면적은 매도 차익 계산에 씁니다.</p>
     <p>· ② 투자 포지션: 지금 가진 주택 수(이 물건 사기 전, 1세대 기준), 1세대 1주택 비과세(무주택이면 '예'가 기본)·2년 거주, 양도세 중과 정부안, 매매사업자. 취득세·대출 비율·양도세가 바뀝니다. '내 조건 고정'을 켜면 새 물건에도 이 값이 기본으로 들어갑니다.</p>
     <p>· ③ 입찰 조건: 내 입찰가, 목표 수익률(연), 보유기간(개월, 잔금일부터 · 기본 36개월 — 3년이 지나면 중도상환수수료 없음).</p>
-    <p>· ④ 방 구성: 원룸·투룸·쓰리룸별 방 개수와 방 1개당 보증금·월세(주변 시세로 받을 수 있는 금액). '펼치기'를 누르면 방마다 다른 금액을 넣을 수 있습니다.</p>
+    <p>· ④ 방 구성: 원룸·투룸·쓰리룸별 가구 수(호실 수 — 쓰리룸도 1가구)와 방 1개당 보증금·월세(주변 시세로 받을 수 있는 금액). '펼치기'를 누르면 방마다 다른 금액을 넣을 수 있습니다.</p>
     <p class="h">4. 대출 — ① 감정가 기준과 ② 낙찰가 기준 중 낮은 금액</p>
     <p>· 대출 종류를 고릅니다: 개인 주택담보대출 · 사업자 대출(근저당) · 사업자 대출(신탁). 중도상환수수료율은 기본값 칸에 대출 종류별로 보입니다(개인 3년 0.68% · 근저당 3년 0.54% · 신탁 6개월 0.5%).</p>
     <p>· ① 감정가 기준 = 감정가 × 비율 − 소액보증금 × 방 개수(방빼기). 개인은 규정 비율(무주택: 규제지역 60%, 그 밖 70% · 1주택 이상: 수도권 0%, 지방 60%), 사업자는 기본 80%. 다가구는 MCI 보증이 안 돼 개인·근저당 대출은 방 개수만큼 방빼기를 하고(빌라와 다름), 신탁은 방빼기가 없습니다.</p>
@@ -312,7 +312,7 @@ body a.btn{font-size:16px!important}   /* 12/1 점검: 즐겨찾기 버튼 ①~�
     <p>· ① 네이버 매물 기준: 즐겨찾기 <b>②네이버매물</b>로 네이버 부동산 단독/다가구 매물 목록을 복사해 붙여 넣고 '붙여 넣은 글자 읽기'. 비교 범위(준공 ±3·5·7·10년 · 대지 면적 배수 기본 0.5~1.6)에 맞는 매물만 노란색(포함)으로 골라 지고, 표는 처음에 노란색만 보이게 접혀 있습니다('▼ 전체 펼치기'). 표 아래 결과 줄 = 조회 ○건 / 조건 맞는 매물 ○건 → 중앙값(대지 평당).</p>
     <p>· ② 실거래가 기준 (디스코): 넣는 방법 두 가지 — <b>2-A 지도 한 번에 모으기</b>(계산기 버튼으로 디스코 새 창을 열고 그 창에서 즐겨찾기 <b>③지도모으기</b> → 필터 단독/다가구 + 상업용건물로 주변 매매를 모아 저절로 들어옴 · 수집 범위 좁게 약 10분 · 보통 약 30분 · 넓게 약 1시간) · <b>2-B 건물 골라 넣기</b>(디스코에서 건물을 누르고 즐겨찾기 <b>④건물실거래</b> → Ctrl+V). 둘 다 '디스코 수집 상세'에 쌓이고(같은 거래는 한 번만 · 중복 신고는 하나만 · 같은 건물은 최근 거래만), 비교 범위(준공 · 대지 배수 · 엘베 전체/있는/없는 · 총 ○층 이상 건물 제외 · 동네 · 매매 ○년 이후)에 맞는 거래만 노란색 → '매도가 계산에 쓰는 실거래'로 넘어갑니다. 포함 칸으로 직접 넣고 뺄 수 있습니다.</p>
     <p>· 다가구는 PC 서버 자동 수집이 없어 2-A도 브라우저(디스코 창)에서 모읍니다 — <b>꼭 계산기 버튼으로 디스코를 여세요</b>(따로 열면 좁게 · 빌라 필터로 돕니다).</p>
-    <p>· 층 보정: 다가구는 건물 통째 거래라 자동 0%입니다. 필요하면 거래마다 칸에 직접 % 를 쓰세요. 시점수정: 매도가 계산에 쓰는 실거래로 대지 평당가 추세선을 그려 거래 뒤 지금까지 오른(내린) 만큼 자동으로 더합니다(3건 이상 · 기간 1년 반 이상일 때). 아는 값이 있으면 칸에 직접 쓰세요.</p>
+    <p>· 층 보정: 다가구는 건물 통째 거래라 자동 0%입니다. 필요하면 거래마다 칸에 직접 % 를 쓰세요. 시점수정: 디스코로 모은 주변 실거래 전체(중복 신고 뺌)로 대지 평당가 추세선을 그려 거래 뒤 지금까지 오른(내린) 만큼 자동으로 더합니다(8건 이상 · 기간 1년 반 이상일 때 · 모자라면 매도가 계산에 쓰는 실거래 5건 이상일 때만). 비교 대상 2~3건만으로 그리면 한 건 때문에 추세가 뒤집힐 수 있어서입니다. 아는 값이 있으면 칸에 직접 쓰세요.</p>
     <p class="h">9. '추천 대지 평당가' 읽는 법</p>
     <p>· ① 네이버 매물 기준 = 포함 매물의 대지 평당가 중앙값 × (1 − 호가 할인). 호가 할인은 추천 칸 ① 안의 노란 칸(보통 5~10%). ② 실거래가 기준 = 포함 실거래의 대지 평당가(층 보정·시점수정 반영) 중앙값.</p>
     <p>· 추천 = ①과 ②의 평균. '계산기 ⑨ 비교 매물 평당가에 넣기'로 계산기 탭에 넣습니다(예상 매도가 = 평당가 × 대지 평).</p>
@@ -395,7 +395,7 @@ const loanWhy = (bid, ltv, rooms) => { if (BIZL()) return bizLoan(bid, rooms).t;
   return t; };
 const loanNote = (ltv, rooms) => { const g = bangOn() ? ` − 방공제 ${bangAmt() / 1e4}만 × ${BN(rooms)}` : "";
   return `${S.basis === "낙찰가" ? `입찰가 × ${ltv}%` : S.basis === "감정가" ? `감정가 × ${ltv}%${g}` : `(감정가 × ${ltv}%${g}) · 입찰가 × ${BR()}% 중 낮은 쪽`}${CAP() ? " · 수도권·규제 6억 한도" : ""}`; };
-const xLoanD = () => { const l = "@16", b = "$C$17", a = "$C$7"; const g = bangOn() ? `-${bangAmt() / 1e4}*${BOVR() ? BN(0) : "$G$13"}` : "";
+const xLoanD = () => { const l = "@16", b = "$C$17", a = "$C$7"; const g = bangOn() ? `-${bangAmt() / 1e4}*${BOVR() ? BN(0) : "($G$10+$G$11*2+$G$12*3)"}` : "";
   if (BIZL()) return `MAX(0,${S.appr > 0 ? `MIN(${a}*${AR() / 100}${g},${b}*${BR() / 100})` : `${b}*${BR() / 100}`})`;   // 11/26: 사업자 대출 = 감정가 × 비율 − 소액보증금 vs 낙찰가 × 비율 (화면과 같게)
   let f = S.basis === "낙찰가" ? `${b}*${l}` : S.basis === "감정가" ? `IF(${a}>0,${a},${b})*${l}${g}` : `MIN(IF(${a}>0,${a},${b})*${l}${g},${b}*${BR() / 100})`; if (CAP()) f = `MIN(${f},60000)`; return `MAX(0,${f})`; };   // 엑셀 칸은 만원
 const BASIS = ["자동 (둘 중 낮은 쪽)", "감정가", "낙찰가"], BANG = ["없음", "있음"];
@@ -411,6 +411,8 @@ function acqParts(price) {   // 주택분 가액 기준 [취득세, 지방교육
 }
 const homeRate = price => Math.round(acqParts(price).reduce((a, b) => a + b, 0) * 1e4) / 1e4;
 const rsub = x => nrmRoom(x).list.reduce((a, q) => ({d: a.d + num(q.d), r: a.r + num(q.r)}), {d: 0, r: 0});
+/* 12/2 대표님: 방빼기는 방 수로 센다 — 투룸 = 방 2개, 쓰리룸 = 방 3개 (원룸 13 + 쓰리룸 1 = 16) */
+const RW = t => /쓰리/.test(t) ? 3 : /투/.test(t) ? 2 : 1, bangRooms = () => S.rooms.reduce((a, x) => a + x.n * RW(x.t), 0);
 const roomSum = () => S.rooms.reduce((a, x) => { const t = rsub(x); return {n: a.n + x.n, d: a.d + t.d, r: a.r + t.r}; }, {n: 0, d: 0, r: 0});
 
 // 11/16 대표님: 세후 수익률 = 보유 중 1년 세금(임대소득세·보유세)만 차감, 양도세 제외
@@ -482,7 +484,7 @@ function calc(bid, ltv, lo) {   // lo = 대출 금액을 직접 줄 때 (대출�
   const acqH = hp * hr / 100, acqB = bp * S.bizR / 100, acq = acqH + acqB;
   const fee = bid * num(S.regR) / 100, etc = S.legal + S.evict + S.repair + S.dues + num(S.capex);   // 11/28 대표님: 경매라 살 때 중개수수료는 없다 → 그 자리에 기타 등기 비용(입찰가 × 등기 비용 비율)
   const buy = bid + acq + fee + etc;
-  const loan = lo != null ? lo : loanOf(bid, ltv, roomSum().n);
+  const loan = lo != null ? lo : loanOf(bid, ltv, bangRooms());
   const cash0 = buy - loan, rm = roomSum(), cash = cash0 - rm.d;
   const mInt = loan * S.rate / 100 / 12, mNet = rm.r - mInt, yNet = mNet * 12;
   const mupi = cash <= 0, roi = mupi ? Infinity : yNet / cash;
@@ -556,22 +558,22 @@ function render() {
     (OWN() === 0 && S.exempt === "예" ? IN("liveY", "실제 거주기간 (년)", "12억 넘을 때 장기보유특별공제 거주분 · 비우면 보유기간과 같다고 봄", false, true) : "") +
     IN("months", "보유기간 (개월)", (() => { if (!S.bidDate) return "잔금일부터 · 다가구는 보통 3년 이상"; const d = new Date(new Date(S.bidDate).getTime() + 44 * 864e5); d.setMonth(d.getMonth() + num(S.months)); return `잔금일부터 · 매도 예상 ${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}`; })(), false, true) +
     `<tr><th colspan="3">④ 방 구성 · 임대 <small>· 방 1개당 보증금·월세 (만원)</small> <button type="button" class="btn" id="rmFold" style="float:right;padding:2px 10px">${S.rmOpen ? "접기 ▲" : "펼치기 ▼"}</button></th></tr>` +
-    `<tr><td colspan="3" style="padding:0"><table class="c rm" style="margin:0;border:0"><colgroup><col style="width:13%"><col style="width:8%"><col style="width:12%"><col style="width:11%"><col style="width:13%"><col style="width:11%"><col style="width:32%"></colgroup><tr><th>구분</th><th>방 개수</th><th>보증금</th><th>월세</th><th>보증금 합계</th><th>월세 합계</th><th>비고</th></tr>` +
+    `<tr><td colspan="3" style="padding:0"><table class="c rm" style="margin:0;border:0"><colgroup><col style="width:12%"><col style="width:10%"><col style="width:12%"><col style="width:11%"><col style="width:13%"><col style="width:11%"><col style="width:31%"></colgroup><tr><th>구분</th><th title="세대·호실 수 — 투룸·쓰리룸도 1가구 (방빼기는 ⑤에서 방 수로 셈)">가구 수</th><th>보증금</th><th>월세</th><th>보증금 합계</th><th>월세 합계</th><th>비고</th></tr>` +
     S.rooms.map((x, i) => { const t = rsub(x), mv = v => won(v).replace("-", "0");
       return `<tr class="rh"><td>${x.t}</td><td class="in"><input data-r="${i}:n" inputmode="numeric" value="${x.n}"></td><td colspan="2" style="text-align:center">${x.n > 1 ? `<button class="btn same" data-same="${i}">이하 금액 동일 ↓</button>` : `<span class="n">${x.n ? "" : "개수를 넣으면 칸이 생깁니다"}</span>`}</td><td>${won(t.d)}</td><td>${won(t.r)}</td><td class="in mm"><input data-rm="${i}" value="${esc(x.m || "")}" placeholder="메모"></td></tr>` +
         x.list.map((q, j) => `<tr class="rl" ${S.rmOpen ? "" : 'style="display:none"'}><td>${x.t} ${j + 1}</td><td></td><td class="in"><input data-rl="${i}:${j}:d" inputmode="decimal" value="${mv(q.d)}"></td><td class="in"><input data-rl="${i}:${j}:r" inputmode="decimal" value="${mv(q.r)}"></td><td>${won(q.d)}</td><td>${won(q.r)}</td><td class="in mm"><input data-rlm="${i}:${j}" value="${esc(q.m || "")}" placeholder="메모"></td></tr>`).join(""); }).join("") +
-    `<tr class="b g"><td>합계</td><td>${rm.n}개</td><td></td><td></td><td>${won(rm.d)}</td><td>${won(rm.r)}</td><td></td></tr></table></td></tr>` +
+    `<tr class="b g"><td>합계</td><td>${rm.n}가구</td><td></td><td></td><td>${won(rm.d)}</td><td>${won(rm.r)}</td><td></td></tr></table></td></tr>` +
     H("⑤ 대출", "· ① 감정가 기준과 ② 낙찰가 기준 중 낮은 금액 · 금액 단위: 만원") + `<tr><td colspan="3" style="background:#fff4e5;color:#b4372f;font-weight:700;font-size:13px;padding:6px 8px">⚠ 대출 비율과 규정은 은행마다 다르고 수시로 바뀝니다 — 입찰 전에 꼭 전문 대출사와 상담하세요.</td></tr>` +
     SEL("ltype", "대출 종류", (GUNRIN() ? "근린주택(근생 면적 > 주택) → 사업자 대출 · " : BIZL() ? "⚠ 근생 면적이 주택보다 커야 근린주택 · " : "") + (BIZL() ? (TRUST() ? "신탁 = 방빼기 없음" : "근저당 = 감정가에서 방빼기") : "")   /* 11/28 대표님: 중도상환수수료는 기본값 칸으로 */, LTYPE) +
     // 11/26 대표님: 빌라와 같게 세로 두 칸 — ① 감정가 기준 / ② 낙찰가 기준을 각각 계산, 최종 = 둘 중 낮은 금액
-    (() => { const bz = BIZL(), rn = roomSum().n, r1 = bz ? AR() : L0, bg = bangOn() ? bangAmt() * BN(rn) : 0, aBase = S.appr > 0 ? S.appr : S.bid,
+    (() => { const bz = BIZL(), rn = bangRooms(), r1 = bz ? AR() : L0, bg = bangOn() ? bangAmt() * BN(rn) : 0, aBase = S.appr > 0 ? S.appr : S.bid,
         aL = Math.max(0, aBase * r1 / 100 - bg), bL = S.bid * BR() / 100, pick = aL <= bL ? "① 감정가 기준" : "② 낙찰가 기준",
         c2 = s => `<td class="v" style="text-align:center;font-weight:800;background:#eef2f8">${s}</td>`, none = `<td class="v" style="text-align:center;color:var(--sub)">없음</td>`, dash = `<td class="v" style="text-align:center;color:var(--sub)">-</td>`,
-        sel = TRUST() ? `<td class="v" style="text-align:center;font-weight:700">없음 <small style="font-weight:400;color:var(--sub)">(신탁)</small></td>` : `<td class="v in"><input data-bangrm="1" inputmode="numeric" value="${BN(rn)}" title="기본 = 방 구성 합계 ${rn}개 · 비우면 합계로"></td>`;
+        sel = TRUST() ? `<td class="v" style="text-align:center;font-weight:700">없음 <small style="font-weight:400;color:var(--sub)">(신탁)</small></td>` : `<td class="v in"><input data-bangrm="1" inputmode="numeric" value="${BN(rn)}" title="기본 = 방 수 ${rn}개 (투룸 2 · 쓰리룸 3) · 비우면 기본으로"></td>`;
       return `<tr><td class="k"></td>${c2("① 감정가 기준")}${c2("② 낙찰가 기준")}</tr>` +
         `<tr><td class="k">기준 금액</td><td class="v">${won(aBase)}${S.appr > 0 ? "" : " <small>(입찰가)</small>"}</td><td class="v">${won(S.bid)}</td></tr>` +
         `<tr><td class="k">비율 <small style="color:var(--sub)">(${bz ? "기본 80%" : `규정 ${ruleLtv()}%`})</small></td><td class="v in">${bz ? `<input data-k="apR" inputmode="decimal" value="${AR()}%">` : `<input data-l="${S.ltvMain}" inputmode="decimal" value="${L0}%">`}</td><td class="v in"><input data-k="bidR" inputmode="decimal" value="${BR()}%"></td></tr>` +
-        `<tr><td class="k">방빼기 방 개수 <small style="color:var(--sub)">(${BOVR() && BN(rn) !== rn ? `방 구성 ${rn}개` : "MCI 안 됨"})</small></td>${sel}${none}</tr>` +
+        `<tr><td class="k">방빼기 방 개수 <small style="color:var(--sub)">(${BOVR() && BN(rn) !== rn ? `방 수 ${rn}개` : "쓰리룸 = 방 3"})</small></td>${sel}${none}</tr>` +
         (bangOn() ? `<tr><td class="k">소액보증금 <small style="color:var(--sub)">(방 1개당)</small></td><td class="v in"><input data-k="bangV" data-u="man" inputmode="decimal" value="${won(bangAmt())}"></td>${dash}</tr>` +
           `<tr><td class="k">빼는 금액 합계</td><td class="v" style="white-space:nowrap">${won(bg)} <small style="color:var(--sub)">(× ${BN(rn)}개)</small></td>${dash}</tr>` : "") +
         `<tr class="b"><td class="k">대출 가능액</td><td class="v">${won(aL)}</td><td class="v">${won(bL)}</td></tr>` +
@@ -693,7 +695,7 @@ function render() {
     if (k === "own") { S.exempt = el.value === "무주택" ? "예" : "아니오"; if (el.value === "무주택") S.live = "예"; }   // 11/28 대표님: 무주택이면 비과세 기본 예
     S[k] = el.dataset.t === "idx" ? Number(el.value) : (el.tagName === "SELECT" || el.dataset.t === "text") ? el.value.trim() : num(el.value) * (el.dataset.u === "man" ? 1e4 : 1);
     save(); setTimeout(render, 0); });
-  document.querySelectorAll("[data-bangrm]").forEach(el => el.onchange = () => { const v = el.value.trim(); S.bangRm = v === "" ? null : Math.max(0, Math.round(num(v))); if (S.bangRm === roomSum().n) S.bangRm = null; save(); setTimeout(render, 0); });
+  document.querySelectorAll("[data-bangrm]").forEach(el => el.onchange = () => { const v = el.value.trim(); S.bangRm = v === "" ? null : Math.max(0, Math.round(num(v))); if (S.bangRm === bangRooms()) S.bangRm = null; save(); setTimeout(render, 0); });
   document.querySelectorAll("[data-allhome]").forEach(el => el.onchange = () => { S.cgtAllHome = el.checked; save(); render(); });   // 11/28 대표님
   document.querySelectorAll("[data-r]").forEach(el => el.onchange = () => {
     const [i, f] = el.dataset.r.split(":"); S.rooms[i][f] = f === "n" ? Math.round(num(el.value)) : num(el.value) * 1e4; nrmRoom(S.rooms[i]); save(); setTimeout(render, 0); });
@@ -1001,17 +1003,25 @@ function rtSync() { const m = MKD(), B = rtRows(S.rt || {}), keep = {};
     const d = {src: "rt", k, n: (/^★/.test(b.marker || "") ? "★ " : "") + b.name, date: t.date, p: t.p, land: b.land, gfa: b.gfa, yr: b.yr, fl: b.fl, el: b.el, pk: b.pk, zone: b.zone};
     if (kp.ta !== undefined) d.ta = kp.ta; if (kp.fa !== undefined) d.fa = kp.fa; m.deals.push(d); n++; }));
   return n; }
-// 시점수정 자동 — 매도가 계산에 쓰는 실거래로 대지 평당가 추세선 (빌라와 같은 식) · 칸에 쓰면 그 값
+// 시점수정 자동 — 주변 실거래 전체로 대지 평당가 추세선 (12/2부터, 아래 dealTime) · 칸에 쓰면 그 값
 const dTime = v => { const q = /(\d{2,4})\D+(\d{1,2})/.exec(String(v || "")); if (!q) return 0; const y = +q[1] < 100 ? 2000 + +q[1] : +q[1]; return y + (+q[2] - 1) / 12; };
 const taSet = d => (d.ta !== undefined && d.ta !== null && d.ta !== "") ? +d.ta : null;
 // 층 보정: 다가구는 건물 통째(지하 물건 없음) → 자동 0%, 칸에 쓰면 그 값
 const faOf = d => (d.fa !== undefined && d.fa !== null && d.fa !== "") ? +d.fa : 0;
 function dealTime(m) { const T0 = new Date(), now = T0.getFullYear() + T0.getMonth() / 12;
-  const pts = (m.deals || []).filter(d => d.p && d.land && dTime(d.date)), ts = pts.map(d => dTime(d.date)), span = ts.length ? Math.max(...ts) - Math.min(...ts) : 0; let b = 0;
-  if (pts.length >= 3 && span >= 1.5) { const ys = pts.map(d => Math.log(d.p / d.land * (1 + faOf(d) / 100))), mx = ts.reduce((a, x) => a + x, 0) / ts.length, my = ys.reduce((a, y) => a + y, 0) / ys.length;
-    b = ts.reduce((a, x, i) => a + (x - mx) * (ys[i] - my), 0) / ts.reduce((a, x) => a + (x - mx) ** 2, 0); b = Math.max(Math.log(0.9), Math.min(Math.log(1.15), b)); }
-  const auto = d => { const t = dTime(d.date); return t ? Math.round((Math.exp(b * Math.max(0, now - t)) - 1) * 1000) / 10 : 0; };
-  return {g: Math.round((Math.exp(b) - 1) * 1000) / 10, n: pts.length, y0: ts.length ? Math.floor(Math.min(...ts)) : 0, y1: ts.length ? Math.floor(Math.max(...ts)) : 0, auto, ta: d => { const s = taSet(d); return s !== null ? s : auto(d); }}; }
+  // 12/2 대표님: 비교 대상 2~3건만으로 추세를 그리면 한 건 때문에 추세가 뒤집힌다(2409: 287-27 하나로 연 -10%) → 디스코로 모은 주변 실거래 전체(중복 신고 뺌)로 그린다 · 8건 이상 · 기간 1년 반 이상
+  //   주변 실거래가 모자라면 매도가 계산에 쓰는 실거래가 5건 이상일 때만, 아니면 0%
+  const lg = (p, land, fa) => Math.log(p / land * (1 + (fa || 0) / 100)), all = [], own = [];
+  try { rtRows(S.rt || {}).forEach(b => b.trades.forEach(t => { const x = dTime(t.date); if (!t.dup && t.p > 0 && b.land > 0 && x) all.push({t: x, y: lg(t.p, b.land)}); })); } catch (e) {}
+  (m.deals || []).forEach(d => { const x = dTime(d.date); if (!(d.p > 0 && d.land > 0 && x)) return; const q = {t: x, y: lg(d.p, d.land, faOf(d))}; own.push(q); if (d.src !== "rt") all.push(q); });
+  const spanOf = P => P.length ? Math.max(...P.map(q => q.t)) - Math.min(...P.map(q => q.t)) : 0;
+  let P = [], src = "";
+  if (all.length >= 8 && spanOf(all) >= 1.5) { P = all; src = "주변 실거래 전체"; } else if (own.length >= 5 && spanOf(own) >= 1.5) { P = own; src = "매도가 계산 실거래"; }
+  let b = 0;
+  if (P.length) { const mx = P.reduce((a, q) => a + q.t, 0) / P.length, my = P.reduce((a, q) => a + q.y, 0) / P.length;
+    b = P.reduce((a, q) => a + (q.t - mx) * (q.y - my), 0) / P.reduce((a, q) => a + (q.t - mx) ** 2, 0); b = Math.max(Math.log(0.9), Math.min(Math.log(1.15), b)); }
+  const auto = d => { const t = dTime(d.date); return t ? Math.round((Math.exp(b * Math.max(0, now - t)) - 1) * 1000) / 10 : 0; }, ts = P.map(q => q.t);
+  return {g: Math.round((Math.exp(b) - 1) * 1000) / 10, n: P.length, src, y0: ts.length ? Math.floor(Math.min(...ts)) : 0, y1: ts.length ? Math.floor(Math.max(...ts)) : 0, auto, ta: d => { const s = taSet(d); return s !== null ? s : auto(d); }}; }
 function mkRec() { const m = MKD(), my = myYr(), lp = num(S.landA) / PY, L = m.list.filter(r => mkInc(r) && r.p > 0 && r.land > 0), askPy = mkMed(L.map(r => mkPy(r.p, r.land))), a = askPy * (1 - m.disc / 100);
   const DT = dealTime(m), D = m.deals.filter(d => d.p > 0 && d.land > 0), dv = D.map(d => mkPy(d.p, d.land) * (1 + faOf(d) / 100) * (1 + DT.ta(d) / 100)), d = mkMed(dv), dAvg = dv.length ? dv.reduce((s, x) => s + x, 0) / dv.length : 0;
   const v = a && d ? (a + d) / 2 : a || d;
@@ -1148,7 +1158,7 @@ function renderMk() { const box = document.getElementById("mkBox"); if (!box) re
     `<tr><td class="k">총 층수</td><td class="v as"><input data-sk="floors" value="${sv("floors")}" placeholder="예) 지하1 · 지상4"></td><td class="n">디스코 건축물현황</td></tr>` +
     `<tr><td class="k">승강기 (대)</td><td class="v as"><input data-sk="elev" value="${sv("elev")}" placeholder="예) 0"></td><td class="n">${S.elev === "" || S.elev == null ? "디스코 건축물현황 · 0 = 없음" : (+S.elev ? "있음" : "없음") + " · ② 엘베 선택에 연동"}</td></tr>` +
     `<tr><td class="k">주차 (대)</td><td class="v as"><input data-sk="park" value="${sv("park")}"></td><td class="n" title="${esc(S.parkNote || "")}">${esc(String(S.parkNote || "").replace(" (디스코)", "")) || "디스코 건축물현황"}</td></tr>` +
-    `<tr><td class="k">방 개수</td><td class="v">${roomSum().n || "-"}</td><td class="n">계산기 ④ 방 구성</td></tr>` +
+    `<tr><td class="k">가구 수 · 방 수</td><td class="v">${roomSum().n ? `${roomSum().n}가구 · 방 ${bangRooms()}개` : "-"}</td><td class="n">계산기 ④ 방 구성</td></tr>` +
     `<tr><td class="k">용도지역</td><td class="v as"><input data-sk="zone" value="${sv("zone")}" placeholder="예) 제2종일반주거지역"></td><td class="n">디스코 건축물현황</td></tr></table>`;
   const rec = `<table class="t mkres"><tr><th colspan="2">추천 매도가 <small>(만원)</small></th></tr>` +
     `<tr class="big"><td class="k"><b>추천 대지 평당가</b></td><td class="v">${f(R.v)}${R.v ? "" : '<small style="display:block;font-size:12px;font-weight:400;color:var(--sub)">매물·실거래를 넣으세요</small>'}</td></tr>` +   /* 11/30 대표님: 추천을 두 칸으로 — 평당가 · 이 물건 대지로 환산한 예상 매도가 */
@@ -1205,7 +1215,7 @@ function renderMk() { const box = document.getElementById("mkBox"); if (!box) re
   m.deals.sort((x, y) => (!x.date) - (!y.date) || String(y.date || "").localeCompare(String(x.date || "")));
   const DT = R.DT, sg = v => (v > 0 ? "+" : "") + v;
   const calcT = `<div style="font-weight:700;font-size:16px;color:#1d3a64;margin:14px 0 6px">매도가 계산에 쓰는 실거래 <small style="font-weight:400;color:var(--sub)">· 위 디스코 수집에서 포함 거래가 자동으로 들어오고, 감정평가서 거래사례 등은 직접 추가</small></div>` +
-    `<div class="sub" style="margin:0 0 6px">층 보정 = 다가구는 건물 통째 거래라 자동 0% (이 물건이 지하 호실이 아님) · 필요하면 칸에 직접 % · 시점수정 = 아래 실거래로 그린 대지 평당가 추세선 ${DT.n >= 3 && DT.g ? `<b>연 ${sg(DT.g)}%</b> (${DT.n}건 · ${DT.y0}~${DT.y1}년)` : "<b>계산 안 됨</b> — 거래 3건 이상 · 기간 1년 반 이상이어야 계산(그 전엔 0%)"} · 칸에 숫자를 쓰면 그 값, 지우면 다시 자동</div>` +
+    `<div class="sub" style="margin:0 0 6px">층 보정 = 다가구는 건물 통째 거래라 자동 0% (이 물건이 지하 호실이 아님) · 필요하면 칸에 직접 % · 시점수정 = 대지 평당가 추세선 ${DT.src ? `<b>연 ${sg(DT.g)}%</b> (${DT.src} ${DT.n}건 · ${DT.y0}~${DT.y1}년)` : "<b>계산 안 됨</b> — 주변 실거래 8건 이상(또는 아래 실거래 5건 이상) · 기간 1년 반 이상이어야 계산(그 전엔 0%)"} · 칸에 숫자를 쓰면 그 값, 지우면 다시 자동</div>` +
     `<div class="wide"><table class="c" style="min-width:1360px"><tr><th style="min-width:240px">사례</th><th style="width:114px">거래일</th><th style="width:84px">거래가</th><th style="width:76px">대지 (㎡)</th><th style="width:80px">연면적 (㎡)</th><th style="width:60px">준공</th><th style="width:70px">준공 차이</th><th style="width:66px">층</th><th style="width:52px">승강기</th><th style="width:46px">주차</th><th style="width:90px" title="비우면 자동 0">층 보정(%)</th><th style="width:96px" title="거래 뒤 지금까지 시세가 오른(내린) 만큼 — 비우면 자동">시점수정(%)</th><th style="width:100px">대지 평당가(수정)</th><th style="width:40px"></th></tr>` +
     (m.deals.length ? m.deals.map((d, i) => { const ro = d.src === "rt" ? ' readonly title="디스코 수집 줄 — 고치려면 위 수집 상세에서 포함/빼기"' : "", ta = DT.ta(d), set = taSet(d), fset = d.fa !== undefined && d.fa !== null && d.fa !== "", k = (1 + faOf(d) / 100) * (1 + ta / 100);
       return `<tr><td><input data-mk="deals" data-i="${i}" data-f="n" value="${esc(d.n || "")}" title="${esc(d.n || "")}" style="text-align:left"${ro}></td>` + ["date", "p", "land", "gfa", "yr"].map(q => `<td><input data-mk="deals" data-i="${i}" data-f="${q}" value="${esc(d[q] == null || d[q] === 0 ? "" : d[q])}"${ro}></td>`).join("") + `<td>${dif(d.yr)}</td>` +
@@ -1454,7 +1464,7 @@ function xCmpSheet(ws, items, names, As) {   // 2건 이상: 화면 기준 대�
   ws.getCell("B1").value = "물건 비교 — 화면 기준 대출비율 · 금액 단위: 만원"; ws.getCell("B1").font = {name: "맑은 고딕", bold: true, size: 14, color: {argb: XC.navy}};
   const C = i => String.fromCharCode(67 + i);
   put("B3", "항목", {fill: XC.navy, font: {color: {argb: "FFFFFFFF"}, bold: true}, al: {horizontal: "center", vertical: "middle"}}); items.forEach((st, i) => put(C(i) + "3", String(st.saveName || st.caseNo || "물건 " + (i + 1)), {fill: XC.navy, font: {color: {argb: "FFFFFFFF"}, bold: true}, al: {horizontal: "center", wrapText: true}}));
-  const rows = [["사건번호", "C5"], ["감정가", "C7", XF.won], ["내 입찰가", "C17", XF.won], ["주거 / 근생 면적 (㎡)", null], ["방 개수", "G13", "0"], ["보증금 총액", "J13", XF.won], ["월세 총액", "K13", XF.won],
+  const rows = [["사건번호", "C5"], ["감정가", "C7", XF.won], ["내 입찰가", "C17", XF.won], ["주거 / 근생 면적 (㎡)", null], ["가구 수", "G13", "0"], ["보증금 총액", "J13", XF.won], ["월세 총액", "K13", XF.won],
     ["취득세", "C24", XF.won], ["대출비율 (화면)", "=ltv", '0%'], ["총 매입비용", "=buy", XF.won, 1], ["대출", "=loan", XF.won], ["필요 현금 (초기 실투자비)", "=cash0", XF.won, 1, XC.org], ["실투자금", "=cash", XF.won, 1, XC.org],
     ["순수익 (월)", "=mNet", XF.won, 1, XC.grn], ["순수익 (연간)", "=yNet", XF.won, 1, XC.grn], ["수익률 (연간)", "=roi", XF.pct, 1, XC.grn], ["목표 달성", "=hit"], ["목표 되는 입찰가", "=cap", XF.won, 1], ["매도 차익 · 순수익 (세전)", "C41", XF.won, 1], ["매도 차익 · 세후 순수익", "C43", XF.won, 1, XC.grn], ["보수적 시세 차익", "C45", XF.won, 1, XC.grn]];
   rows.forEach(([t, a, fmt, bold, fill], j) => { const r = 4 + j; put("B" + r, t, {font: {bold: !!bold}, fill, al: {horizontal: "center", vertical: "middle"}});   // 11/28 대표님: 표 안 모두 가운데
@@ -1497,7 +1507,7 @@ function xMkSheet(wb, name, st) { withS(st, () => { const m = MKD(); if (!m.list
   const sec = t => { r++; put([t], {b: true, sz: 12, color: XC.navy, nobox: true}); };
   put([`매도가 분석 — ${S.caseNo || ""} ${S.addr || ""}`], {b: true, sz: 14, color: XC.navy, nobox: true}); put(["금액 단위: 만원 · 대지 평당가 = 가격 ÷ (대지 ㎡ ÷ 3.3058)"], {color: XC.gray, nobox: true});
   sec("물건 정보"); const lp = num(S.landA) / PY;
-  [["대지면적 (㎡)", num(S.landA) || ""], ["경매 물건 평당가 (입찰가 ÷ 대지 평)", lp && S.bid ? Math.round(S.bid / 1e4 / lp) : ""], ["연면적 (㎡)", Math.round((num(S.homeA) + num(S.bizA)) * 100) / 100 || ""], ["준공 (사용승인일)", S.useDate || ""], ["총 층수", S.floors || ""], ["승강기 (대)", S.elev], ["주차 (대)", S.park], ["방 개수", roomSum().n], ["용도지역", S.zone || ""]].forEach(x => put(x));
+  [["대지면적 (㎡)", num(S.landA) || ""], ["경매 물건 평당가 (입찰가 ÷ 대지 평)", lp && S.bid ? Math.round(S.bid / 1e4 / lp) : ""], ["연면적 (㎡)", Math.round((num(S.homeA) + num(S.bizA)) * 100) / 100 || ""], ["준공 (사용승인일)", S.useDate || ""], ["총 층수", S.floors || ""], ["승강기 (대)", S.elev], ["주차 (대)", S.park], ["가구 수 (방 수)", `${roomSum().n} (방 ${bangRooms()})`], ["용도지역", S.zone || ""]].forEach(x => put(x));
   sec("추천 대지 평당가"); put(["구분", "대지 평당가", "근거"], {hd: 2});
   put(["추천", Math.round(R.v) || "", R.v && lp ? `예상 매도가 ${Math.round(R.v * lp).toLocaleString()}만` : ""], {b: true, fill: XC.grn});
   put(["① 네이버 매물 기준", Math.round(R.a) || "", `${R.L.length}/${m.list.length}건 · 호가 ${Math.round(R.askPy).toLocaleString()} − ${m.disc}%`]);
