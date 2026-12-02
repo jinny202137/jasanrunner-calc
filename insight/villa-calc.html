@@ -283,7 +283,7 @@ table.c th{white-space:nowrap}   /* 머리칸 글자가 세로로 쪼개지지 �
   <p>· ② 실거래가 기준 (디스코): 넣는 방법 두 가지 — <b>2-A 지도 한 번에 모으기</b>(수집 범위 좁게 약 10분 · 보통 약 30분 · 넓게 약 1시간 — '수집 범위 보기'에 그림) · <b>2-B 건물 골라 넣기</b>(디스코에서 건물을 누르고 즐겨찾기 <b>④건물실거래</b> → Ctrl+V). 둘 다 '디스코 수집 상세'에 쌓이고(같은 거래는 한 번만), 비교 범위(준공 · 전용 · 지하층 · 엘베 전체/있는/없는 · 총 ○층 이상 건물 제외 · 동네 · 매매 ○년 이후)에 맞는 거래만 노란색 → '매도가 계산에 쓰는 실거래'로 넘어갑니다. 같은 집(건물·층·전용)은 가장 최근 거래만 씁니다.</p>
   <p>· 수강생: 2-A는 <b>꼭 계산기 버튼으로 디스코를 여세요</b> — 열린 디스코 창에서 즐겨찾기 <b>③지도모으기</b>를 누르면 진행 상황과 '지금까지 모은 것 넣기'가 계산기에 뜹니다. 수집 범위를 넓힌다고 정확해지지는 않습니다(다른 생활권이 섞임 → '동네'로 거르기).</p>
   <p>· 층 보정: 이 물건이 지하·반지층이면 지상층 실거래를 '층 보정 ○%'만큼 낮춰 비교합니다(지하 거래는 0%). 거래마다 칸에 직접 써도 됩니다.</p>
-  <p>· 시점수정: 매도가 계산에 쓰는 실거래로 시세 추세선을 그려, 거래 뒤 지금까지 오른(내린) 만큼 자동으로 더합니다(3건 이상 · 기간 1년 반 이상일 때). 감정평가서 시점수정치처럼 아는 값이 있으면 칸에 직접 쓰세요.</p>
+  <p>· 시점수정: 디스코로 모은 주변 실거래 전체(중복 신고·지하 뺌)로 시세 추세선을 그려, 거래 뒤 지금까지 오른(내린) 만큼 자동으로 더합니다(8건 이상 · 기간 1년 반 이상일 때 · 모자라면 매도가 계산에 쓰는 실거래 5건 이상일 때만). 비교 거래 2~3건만으로 그리면 한 건 때문에 추세가 뒤집힐 수 있어서입니다. 감정평가서 시점수정치처럼 아는 값이 있으면 칸에 직접 쓰세요.</p>
     <p class="h">8. '추천 매도가' 읽는 법</p>
   <p>· ① 네이버 매물 기준 = 포함된 매물의 전용 평당가 중앙값 × 이 물건 전용 평 × (1 − 호가 할인). 호가 할인은 추천 칸 ① 안의 노란 칸(보통 5~10%).</p>
   <p>· ② 실거래가 기준 = 포함된 실거래의 ㎡당(층 보정·시점수정 반영) 중앙값 × 이 물건 전용㎡. 평균값은 참고로 아래에 보여 줍니다.</p>
@@ -653,12 +653,19 @@ const faAuto = (m, d) => flB(m.floor) && !dealB(d) ? -(m.fdisc === undefined || 
 const faOf = (m, d) => (d.fa !== undefined && d.fa !== null && d.fa !== "") ? +d.fa : faAuto(m, d);
 function dealTime(m) {
   const T0 = new Date(), now = T0.getFullYear() + T0.getMonth() / 12;
-  const pts = (m.deals || []).filter(d => d.p && d.a && dTime(d.d)), ts = pts.map(d => dTime(d.d)), span = ts.length ? Math.max(...ts) - Math.min(...ts) : 0;
+  // 12/2 대표님(다가구 2409에서 발견): 비교 거래 2~3건만으로 추세를 그리면 한 건 때문에 추세가 뒤집힌다 → 세 계산기 모두 디스코로 모은 주변 실거래 전체(중복 신고·아파트·지하 뺌)로 그린다 · 8건 이상 · 기간 1년 반 이상
+  //   주변 실거래가 모자라면 매도가 계산에 쓰는 실거래가 5건 이상일 때만, 아니면 0%
+  const all = [], own = [];
+  try { rtRows(S.rt || {}).forEach(b => { if (/아파트/.test(b.name)) return; b.trades.forEach(t => { const x = dTime(t.date); if (!t.dup && t.price > 0 && t.ex > 0 && x && !/^-|지하|B\d/.test(t.floorHo)) all.push({t: x, y: Math.log(t.price / t.ex)}); }); }); } catch (e) {}
+  (m.deals || []).forEach(d => { const x = dTime(d.d); if (!(d.p && d.a && x)) return; const q = {t: x, y: Math.log(d.p / d.a * (1 + faOf(m, d) / 100))}; own.push(q); if (!(d.src === "rt" || / · 디스코$/.test(d.n || ""))) all.push(q); });
+  const spanOf = P => P.length ? Math.max(...P.map(q => q.t)) - Math.min(...P.map(q => q.t)) : 0;
+  let P = [], src = "";
+  if (all.length >= 8 && spanOf(all) >= 1.5) { P = all; src = "주변 실거래 전체"; } else if (own.length >= 5 && spanOf(own) >= 1.5) { P = own; src = "매도가 계산 실거래"; }
   let b = 0;
-  if (pts.length >= 3 && span >= 1.5) { const ys = pts.map(d => Math.log(d.p / d.a * (1 + faOf(m, d) / 100))), mx = ts.reduce((a, x) => a + x, 0) / ts.length, my = ys.reduce((a, y) => a + y, 0) / ys.length;
-    b = ts.reduce((a, x, i) => a + (x - mx) * (ys[i] - my), 0) / ts.reduce((a, x) => a + (x - mx) ** 2, 0); b = Math.max(Math.log(0.9), Math.min(Math.log(1.15), b)); }
-  const auto = d => { const t = dTime(d.d); return t ? Math.round((Math.exp(b * Math.max(0, now - t)) - 1) * 1000) / 10 : 0; };
-  return {g: Math.round((Math.exp(b) - 1) * 1000) / 10, n: pts.length, y0: ts.length ? Math.floor(Math.min(...ts)) : 0, y1: ts.length ? Math.floor(Math.max(...ts)) : 0, auto, ta: d => { const s = taSet(d); return s !== null ? s : auto(d); }};
+  if (P.length) { const mx = P.reduce((a, q) => a + q.t, 0) / P.length, my = P.reduce((a, q) => a + q.y, 0) / P.length;
+    b = P.reduce((a, q) => a + (q.t - mx) * (q.y - my), 0) / P.reduce((a, q) => a + (q.t - mx) ** 2, 0); b = Math.max(Math.log(0.9), Math.min(Math.log(1.15), b)); }
+  const auto = d => { const t = dTime(d.d); return t ? Math.round((Math.exp(b * Math.max(0, now - t)) - 1) * 1000) / 10 : 0; }, ts = P.map(q => q.t);
+  return {g: Math.round((Math.exp(b) - 1) * 1000) / 10, n: P.length, src, y0: ts.length ? Math.floor(Math.min(...ts)) : 0, y1: ts.length ? Math.floor(Math.max(...ts)) : 0, auto, ta: d => { const s = taSet(d); return s !== null ? s : auto(d); }};
 }
 function mkCalc() {
   const m = MK(), tp = (m.area || 0) / PY, med = a => { const s = a.slice().sort((x, y) => x - y), n = s.length; return n ? (n % 2 ? s[(n - 1) / 2] : (s[n / 2 - 1] + s[n / 2]) / 2) : 0; };
@@ -1068,7 +1075,7 @@ function mkRender() {
   const DT = dealTime(m);   // 11/26 대표님: 최신 거래가 위, 과거는 아래 (시점 없는 줄은 맨 아래)
   mkDeal.innerHTML = `<div style="font-weight:700;font-size:16px;color:#1d3a64;margin:14px 0 6px">매도가 계산에 쓰는 실거래 <small style="font-weight:400;color:var(--sub)">· 위 디스코 수집에서 ✔ 거래가 자동으로 들어오고, 감정평가서 거래사례·국토부 실거래는 직접 추가</small></div>` +
     `<div class="sub" style="margin:0 0 6px;display:flex;gap:8px;align-items:center;flex-wrap:wrap"><b style="color:#1d3a64">층 보정</b> <input data-mk="fdisc" value="${m.fdisc === undefined ? 10 : esc(m.fdisc)}" style="width:52px;text-align:center;background:var(--yel);border:1px solid #d9c98a;border-radius:4px;padding:1px 4px">% <span>${flB(m.floor) ? `· 이 물건 ${esc(m.floor)}층(지하) → <b>지상층 거래를 이만큼 낮춤</b>, 지하 거래는 0%` : "· 이 물건이 지상층이라 적용 안 함 (지하·반지층 물건일 때 지상층 거래를 낮춤)"}</span></div>` +
-    `<div class="sub" style="margin:0 0 6px">시점수정 = 아래 실거래로 그린 시세 추세선 ${DT.n >= 3 && DT.g ? `<b>연 ${DT.g > 0 ? "+" : ""}${DT.g}%</b> (${DT.n}건 · ${DT.y0}~${DT.y1}년)` : "<b>계산 안 됨</b> — 거래 3건 이상 · 기간 1년 반 이상이어야 계산(그 전엔 0%)"} · 거래 뒤 지금까지 오른 만큼 자동으로 더함 · 칸에 숫자를 쓰면 그 값(감정평가서 시점수정치 등), 지우면 다시 자동</div>` +
+    `<div class="sub" style="margin:0 0 6px">시점수정 = 시세 추세선 ${DT.src ? `<b>연 ${DT.g > 0 ? "+" : ""}${DT.g}%</b> (${DT.src} ${DT.n}건 · ${DT.y0}~${DT.y1}년)` : "<b>계산 안 됨</b> — 주변 실거래 8건 이상(또는 아래 실거래 5건 이상) · 기간 1년 반 이상이어야 계산(그 전엔 0%)"} · 거래 뒤 지금까지 오른 만큼 자동으로 더함 · 칸에 숫자를 쓰면 그 값(감정평가서 시점수정치 등), 지우면 다시 자동</div>` +
     `<div class="wide"><table class="c" style="min-width:620px"><tr><th>사례</th><th style="width:90px">거래가</th><th style="width:80px">전용(㎡)</th><th style="width:70px" title="거래된 층 / 건물 총층">층/총층</th><th style="width:70px">준공</th><th style="width:80px;white-space:nowrap">준공 차이</th><th style="width:80px">거래 시점</th><th style="width:96px" title="이 물건이 지하면 지상층 거래를 낮춤 · 지하 거래는 0 — 비우면 자동">층 보정(%)</th><th style="width:100px" title="거래 뒤 지금까지 시세가 오른(내린) 만큼 — 비우면 자동">시점수정(%)</th><th style="width:90px">㎡당(수정)</th><th style="width:90px">평당(수정)</th><th style="width:90px" title="㎡당(수정) × 이 물건 전용면적">면적 보정가</th><th style="width:40px"></th></tr>` +
     m.deals.map((d, i) => `<tr><td><input class="l" data-di="${i}" data-f="n" value="${esc(d.n)}" title="${esc(d.n)}"></td><td><input data-di="${i}" data-f="p" value="${d.p || ""}"></td><td><input data-di="${i}" data-f="a" value="${d.a || ""}"></td><td><input data-di="${i}" data-f="fl" value="${esc(d.fl || "")}" style="text-align:center"></td><td><input data-di="${i}" data-f="y" value="${d.y || ""}" style="text-align:center"></td><td>${d.y && m.year ? (d.y - m.year > 0 ? "+" : "") + (d.y - m.year) + "년" : "-"}</td>` +   /* 11/30 대표님: 네이버 표처럼 준공 차이 */
       (() => { const set = taSet(d), ta = DT.ta(d), fa = faOf(m, d), fset = d.fa !== undefined && d.fa !== null && d.fa !== "", k = (1 + fa / 100) * (1 + ta / 100), sg = v => (v > 0 ? "+" : "") + v;
