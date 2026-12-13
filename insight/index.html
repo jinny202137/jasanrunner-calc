@@ -30,6 +30,7 @@ iframe{flex:1;width:100%;border:0;background:var(--bg)}
   aside{border-right:0;border-bottom:1px solid var(--line);flex-direction:row;flex-wrap:wrap;padding:10px}
   .brand{width:100%;padding-bottom:8px}.grp{display:none}.tool{flex:1;min-width:150px}
 }
+.newb{margin-left:6px;padding:1px 6px;border-radius:999px;background:#E8661A;color:#fff;font-size:12px;font-weight:800;font-style:normal;letter-spacing:.3px;vertical-align:1px}
 #soon{flex:1;display:grid;place-items:center;font-size:20px;font-weight:700;color:var(--muted);padding:20px;text-align:center}
 #soon[hidden],iframe[hidden],.top a[hidden]{display:none}
 </style></head>
@@ -53,10 +54,10 @@ const TOOLS=[
   {id:'apt', grp:'2. 부동산 수익률 계산기', name:'[경매] 매매사업자 단타 계산기', title:'소액 아파트/빌라 단타 계산기 (매매사업자용)', url:'apt-flip-calc.html'},
   {id:'dsr', grp:'3. 세금 · 대출 계산', name:'DSR 대출 한도 계산', url:'dsr-calc.html'},
   {id:'reg', grp:'4. 입지 / 시세 자료', name:'규제지역 한눈에 보기', url:'reg-area.html'},
-  {id:'volume', grp:'4. 입지 / 시세 자료', name:'잘 팔리는 동네 랭킹', title:'잘 팔리는 동네 랭킹 (빌라·다가구 실거래)', url:'volume.html'},   // 12/14 대표님
+  {id:'volume', grp:'4. 입지 / 시세 자료', name:'잘 팔리는 동네 랭킹', isNew:true, title:'잘 팔리는 동네 랭킹 (빌라·다가구 실거래)', url:'volume.html'},   // 12/14 대표님
 ];
 const nav=document.getElementById('nav');
-let lastG='';nav.innerHTML=TOOLS.map((t,i)=>{const g=t.grp||'낙찰 계산기';const head=g!==lastG?`<div class="grp"${lastG?' style="margin-top:12px"':''}>${g}</div>`:'';lastG=g;return head+`<button class="tool" data-id="${t.id}"><span class="num">${i+1}</span><b>${t.name}</b></button>`;}).join('');
+let lastG='';nav.innerHTML=TOOLS.map((t,i)=>{const g=t.grp||'낙찰 계산기';const head=g!==lastG?`<div class="grp"${lastG?' style="margin-top:12px"':''}>${g}</div>`:'';lastG=g;return head+`<button class="tool" data-id="${t.id}"><span class="num">${i+1}</span><b>${t.name}</b>${t.isNew?'<em class="newb">NEW</em>':''}</button>`;}).join('');
 function show(id){const t=TOOLS.find(x=>x.id===id)||TOOLS.find(x=>x.id==='villa')||TOOLS[0];
   document.querySelectorAll('.tool').forEach(b=>b.classList.toggle('on',b.dataset.id===t.id));
   document.getElementById('ttl').textContent=t.title||t.name;const nt=document.getElementById('newtab');nt.href=t.url||'#';nt.hidden=!t.url;document.getElementById('soon').hidden=!!t.url;document.getElementById('frame').hidden=!t.url;
