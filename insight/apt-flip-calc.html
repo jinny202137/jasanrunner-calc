@@ -171,7 +171,8 @@ table.c.dl th{white-space:nowrap}   /* 11/23 ③ 실거래 머리글 한 줄 */
 
 .pghd{display:block!important;text-align:left!important;background:var(--pgbg,#e9edf2);margin:-18px -18px 14px;padding:24px 18px 0}.pghd .sub{padding-bottom:12px!important;border-bottom:3px solid #e8711c}   /* 11/28 대표님: 소제목 칸은 흰 바탕이 아니라 화면 바탕색 */
 .wrap>.pghd:first-child,.pghd{padding-top:16px}.pghd h1{font-size:28px!important;line-height:1.6!important;letter-spacing:normal!important;margin:0!important;color:#1d2230!important}.pghd .sub{font-size:16px!important;line-height:1.6!important;color:#5f6675!important;margin:0!important}   /* 11/28 대표님: 1·3·4번 도구와 같은 머리 — 소제목 = 지금 탭 · 아래 설명 · 주황 밑줄 */
-tr.fhide{display:none!important}</style>
+tr.fhide{display:none!important}.setband{max-width:1160px;margin:10px auto 0;padding:8px 16px;border-radius:10px;background:#fff4e8;border:1px solid #f3c79a;color:#b4520f;font-weight:800;font-size:18px}
+</style>
 <style>/* 11/27 내 조건 고정 */.fixpos{float:right;font-size:16px;font-weight:700;color:#fff;cursor:pointer;user-select:none;white-space:nowrap}.fixpos{display:inline-flex!important;flex-direction:row!important;align-items:center;gap:6px;line-height:1;min-width:0}.fixpos input{display:inline-block!important;flex:none;width:16px!important;min-width:0!important;height:16px!important;padding:0!important;margin:0!important;cursor:pointer}</style>
 <style>
 /* 2026-11-15 인사이트 분석용: 빌라·다가구 낙찰 계산기와 색·구조 통일 (남색 머리띠·노란 입력칸·주황 안내 상자·맑은 고딕) */
@@ -1356,13 +1357,16 @@ function fcRender(){ const B=$('bid'), b0=B.value, num=t=>{const s=String(t||'')
 }
 
 // 11/26 대표님(빌라·다가구와 같게): 고른 물건에 바로 덮어쓰기 · 다른 이름으로 저장 · 서버 동기화(접속 키 있을 때) · 목록 백업/불러오기
-const SKEY='aptflip_saved_v1',DKEY=SKEY+'_deleted',sv=()=>{try{return JSON.parse(localStorage.getItem(SKEY))||[]}catch(e){return[]}};
+const SETS={'2612villa':'12월 물건 추천 공시가1억 빌라'},SET=(()=>{const v=window.__FORCESET||new URLSearchParams(location.search).get('set')||'';return SETS[v]?v:''})(),SX=SET?'_'+SET:'';   // 12/14 대표님: 추천 물건 묶음은 별도 페이지(?set=)
+if(SET){document.title=SETS[SET]+' — 매매사업자 단타 계산기';(()=>{const h=document.querySelector('header.pghd');if(h){const b=document.createElement('div');b.className='setband';b.textContent=SETS[SET];h.parentNode.insertBefore(b,h)}})()}
+if(SET&&window.__SEED){try{const k='aptflip_saved_v1'+SX;if(localStorage.getItem(k+'_seedv')!==String(window.__SEEDV)){localStorage.setItem(k,JSON.stringify(window.__SEED));localStorage.setItem(k+'_seedv',String(window.__SEEDV))}}catch(e){}}   // 12/14: 깃허브·폴더용 — 저장본을 화면에 넣어 둠(서버 없이)
+const SKEY='aptflip_saved_v1'+SX,DKEY=SKEY+'_deleted',sv=()=>{try{return JSON.parse(localStorage.getItem(SKEY))||[]}catch(e){return[]}};
 const getDel=()=>{try{return JSON.parse(localStorage.getItem(DKEY))||{}}catch(e){return{}}};
 const fTok=()=>'';
-const srvPush=()=>{const k=fTok();if(!k)return;fetch('/api/calc-saves?c=flip',{method:'POST',headers:{'X-Sakku-Token':k,'Content-Type':'application/json'},body:JSON.stringify({__list:sv(),__deleted:getDel()})}).catch(()=>{})};
+const srvPush=()=>{const k=fTok();if(!k)return;fetch('/api/calc-saves?c=flip'+SX,{method:'POST',headers:{'X-Sakku-Token':k,'Content-Type':'application/json'},body:JSON.stringify({__list:sv(),__deleted:getDel()})}).catch(()=>{})};
 const svPut=a=>{try{localStorage.setItem(SKEY,JSON.stringify(a))}catch(e){}srvPush()};
 async function srvPull(){const k=fTok();if(!k)return;
-  try{const R=await(await fetch('/api/calc-saves?c=flip',{headers:{'X-Sakku-Token':k}})).json();if(!R||R.ok===false)return;
+  try{const R=await(await fetch('/api/calc-saves?c=flip'+SX,{headers:{'X-Sakku-Token':k}})).json();if(!R||R.ok===false)return;
     const dels=Object.assign({},R.__deleted||{},getDel()),M=new Map();
     [...(R.__list||[]),...sv()].forEach(x=>{if(!x||!x.name)return;const p=M.get(x.name);if(!p||(x.ts||0)>=(p.ts||0))M.set(x.name,x)});
     const a=[...M.values()].filter(x=>!(dels[x.name]&&(x.ts||0)<=dels[x.name]));
@@ -1386,7 +1390,7 @@ async function doSave(ask){const o={};IDS.forEach(i=>{const e=$(i);if(e)o[i]=e.t
 $('bSave').onclick=async()=>{if(await doSave(false)===false)return;selNm();takeSnap()};
 $('bSaveAs').onclick=async()=>{if(await doSave(true)===false)return;selNm();takeSnap()};
 // 11/26 대표님(빌라 사고와 같게): 목록에서 고른 물건은 바뀔 때마다 그 물건에 저절로 저장 — '매도가 분석'(빌라 양식)도 물건마다 같이 저장 · 저장 안 한 내용이 있으면 먼저 묻기
-const setCurTs=t=>{try{localStorage.setItem('aptflip_curts',String(t||0))}catch(e){}};let curNm='';const setCur=n=>{curNm=n;try{localStorage.setItem('aptflip_curnm',n)}catch(e){}};const selNm=()=>{const x=sv()[+$('saved').value];setCur($('saved').value!==''&&x?x.name:'')};
+const setCurTs=t=>{try{localStorage.setItem('aptflip_curts'+SX,String(t||0))}catch(e){}};let curNm='';const setCur=n=>{curNm=n;try{localStorage.setItem('aptflip_curnm'+SX,n)}catch(e){}};const selNm=()=>{const x=sv()[+$('saved').value];setCur($('saved').value!==''&&x?x.name:'')};
 const gatherO=()=>{const o={};IDS.forEach(i=>{const e=$(i);if(e)o[i]=e.type==='checkbox'?e.checked:e.value});const on=document.querySelector('.cbtn.on');o._c=on?on.dataset.c:'1';if(window.VILLA&&VILLA.get)o._vmk=VILLA.get();return o};
 const vmkHas=()=>{try{const m=(JSON.parse(VILLA.get())||{}).mk||{};return (m.list||[]).length+(m.deals||[]).length>0}catch(e){return false}};
 // 11/26 대표님: 저절로 저장은 '매도가 분석'(빌라 양식) 자료만 — 계산기 칸은 저장 버튼을 눌러야 저장 (조건 바꿔 여러 건 저장하는 흐름 지키기)
@@ -1423,7 +1427,7 @@ $('fixPos').onchange=e=>{const on=e.target.checked,v={c:+((document.querySelecto
 (async()=>{const k=fTok();if(!k)return;try{const R=await(await fetch('/api/calc-saves?c='+FIXC,{headers:{'X-Sakku-Token':k}})).json();const f=R&&R.fix;
   if(f&&(f.ts||0)>(FIX.ts||0)){FIX=f;try{localStorage.setItem(FKEY,JSON.stringify(FIX))}catch(e){}$('fixPos').checked=!!FIX.on}else if(FIX.ts)fixPut()}catch(e){}})();
 $('bNew').onclick=()=>{if(unsavedWork()&&!confirm('지금 화면에 저장하지 않은 내용(계산기 칸·매도가 분석)이 있습니다.\n새 물건으로 바꾸면 사라집니다. 그래도 바꿀까요?'))return;setCur('');if(window.VILLA&&VILLA.set)VILLA.set('');['appr','minP','bidDate','sellIn','evict','repair','capex','caseIn','caseNoIn','addrIn','bid','auPaste','land','area','areaMin','areaMax','floor','top','dirDisc','other','cGongsi','ltvIn','bangV'].forEach(i=>{const e=$(i);if(e)e.value=''});['rate','holdM','rooms','regR','preR','preMon','target','bldR','repP','repF','otherInc'].forEach(i=>{const e=$(i);if(e)e.value=e.defaultValue||''});$('capex').value=0;['govPlan'].forEach(i=>{const e=$(i);if(e){const o=[...e.options].find(x=>x.defaultSelected)||e.options[0];if(o)e.value=o.value}});/* 12/01 점검: 처음 화면 기본값으로 (금리·보유기간·방 개수·등기율·중도상환·목표·공사비 0) */$('bidLtv').value=80;$('bang').value='있음';$('evict').value=200;$('repair').value=0;$('legal').value=80;$('raw').value='';$('asks').value='';$('saved').value='';fixApplyF();run();takeSnap();say('새 물건 — ①부터 넣어 주세요');};
-$('bReset').onclick=()=>{if(!confirm('개봉동 예시를 띄울까요? (지금 입력은 지워지고, 저장한 물건은 그대로)'))return;clearTimeout(autoT);setCur('');try{localStorage.removeItem('aptflip_curnm');localStorage.removeItem(KEY);sessionStorage.setItem('aptflip_ex','1')}catch(e){}location.reload();};   // 11/28 사고: 예시가 고른 물건(사건번호·주소가 예시와 같음)에 저절로 저장돼 오늘 매도가 분석을 덮었다 → 예시를 띄울 때는 고른 물건을 놓는다
+$('bReset').onclick=()=>{if(!confirm('개봉동 예시를 띄울까요? (지금 입력은 지워지고, 저장한 물건은 그대로)'))return;clearTimeout(autoT);setCur('');try{localStorage.removeItem('aptflip_curnm'+SX);localStorage.removeItem(KEY);sessionStorage.setItem('aptflip_ex','1')}catch(e){}location.reload();};   // 11/28 사고: 예시가 고른 물건(사건번호·주소가 예시와 같음)에 저절로 저장돼 오늘 매도가 분석을 덮었다 → 예시를 띄울 때는 고른 물건을 놓는다
 // 11/28 대표님: 빌라 계산기처럼 내려받을 것을 고른다 — 지금 화면·저장한 물건 여러 개 → 물건마다 [계산기]·[매도가 분석]·[실거래가 분석] + 2개 이상이면 맨 앞 '조건 비교'
 $('bXl').onclick=()=>{
   const L=sv(),old=document.getElementById('xlPick');if(old)old.remove();
@@ -1485,10 +1489,11 @@ async function xlMulti(pick){
   finally{await apply(orig);curNm=origCur;$('saved').value=origSel;takeSnap();setTimeout(()=>{window.__xlBusy=false},1500)}
 }
 setTimeout(takeSnap,400);   // 처음 열 때 기준
-svList(); { const n=localStorage.getItem('aptflip_curnm')||'', k=sv().findIndex(x=>x.name===n); if(k>=0){curNm=n;$('saved').value=String(k)} }   // 11/26: 새로고침해도 고른 물건 기억 (저절로 저장 이어짐)
+svList(); { const n=localStorage.getItem('aptflip_curnm'+SX)||'', k=sv().findIndex(x=>x.name===n); if(k>=0){curNm=n;$('saved').value=String(k)} }
+if(SET&&!curNm&&sv().length){const _c=window.confirm;window.confirm=()=>true;try{$('saved').value='0';$('saved').onchange()}finally{window.confirm=_c}}   // 12/14: 묶음 페이지는 처음 열면 첫 물건부터   // 11/26: 새로고침해도 고른 물건 기억 (저절로 저장 이어짐)
 // 12/13 대표님: 다른 곳(PC 정리·휴대폰)에서 고친 저장본이 화면보다 새것이면, 열 때 저장본을 띄운다 (예전 화면이 남아 1.55억이 보이던 것)
 function curFresh(force){if(!window.VILLA||document.readyState!=='complete'){window.addEventListener('load',()=>setTimeout(()=>curFresh(force),0),{once:true});return}   // 매도가 분석 탭이 준비된 뒤에만
-  const k=curNm?sv().findIndex(x=>x.name===curNm):-1;if(k<0)return;const it=sv()[k];if(!force&&(it.ts||0)<=+(localStorage.getItem('aptflip_curts')||0))return;
+  const k=curNm?sv().findIndex(x=>x.name===curNm):-1;if(k<0)return;const it=sv()[k];if(!force&&(it.ts||0)<=+(localStorage.getItem('aptflip_curts'+SX)||0))return;
   $('saved').value=String(k);SNAP=snapOf();$('saved').onchange();}
 // 12/13 근본: 열 때 = 고른 물건 저장본을 통째로 (칸·매도가 분석). 화면 기억(작업 칸)은 쓰지 않는다
 setTimeout(()=>curFresh(true),0);
