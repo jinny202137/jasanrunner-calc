@@ -245,7 +245,9 @@ $("q").oninput = e => { st.q = e.target.value.trim(); render(); };
 $("th").onclick = e => { const t = e.target.closest("th"); if (t && t.dataset.k) { if (st.sort === t.dataset.k) st.dir = -(st.dir || -1); else { st.sort = t.dataset.k; st.dir = -1; } render(); } };
 const tip = $("tip");
 document.addEventListener("mousemove", e => { const t = e.target.closest("[data-t]"); if (!t) { tip.style.display = "none"; return; }
-  tip.textContent = t.dataset.t; tip.style.display = "block"; tip.style.left = (e.clientX + 14) + "px"; tip.style.top = (e.clientY + 14) + "px"; });
+  tip.textContent = t.dataset.t; tip.style.display = "block"; const tw = tip.offsetWidth, th = tip.offsetHeight;   // 12/14 대표님: 오른쪽 끝에서 창이 잘리면 커서 왼쪽으로
+  tip.style.left = (e.clientX + 14 + tw > innerWidth - 8 ? Math.max(8, e.clientX - 14 - tw) : e.clientX + 14) + "px";
+  tip.style.top = (e.clientY + 14 + th > innerHeight - 8 ? e.clientY - 14 - th : e.clientY + 14) + "px"; });
 render();
 
 </script>
