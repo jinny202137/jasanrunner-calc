@@ -1366,7 +1366,7 @@ async function srvPull(){const k=fTok();if(!k)return;
     const dels=Object.assign({},R.__deleted||{},getDel()),M=new Map();
     [...(R.__list||[]),...sv()].forEach(x=>{if(!x||!x.name)return;const p=M.get(x.name);if(!p||(x.ts||0)>=(p.ts||0))M.set(x.name,x)});
     const a=[...M.values()].filter(x=>!(dels[x.name]&&(x.ts||0)<=dels[x.name]));
-    localStorage.setItem(DKEY,JSON.stringify(dels));localStorage.setItem(SKEY,JSON.stringify(a));const cur=$('saved').value,nm=cur!==''&&sv()[+cur]?sv()[+cur].name:'';svList();if(nm)$('saved').value=String(a.findIndex(x=>x.name===nm));srvPush();
+    localStorage.setItem(DKEY,JSON.stringify(dels));localStorage.setItem(SKEY,JSON.stringify(a));const cur=$('saved').value,nm=cur!==''&&sv()[+cur]?sv()[+cur].name:'';svList();if(nm)$('saved').value=String(a.findIndex(x=>x.name===nm));srvPush();curFresh();
   }catch(e){}}
 const say=t=>{$('msg').textContent=t;setTimeout(()=>{if($('msg').textContent===t)$('msg').textContent=''},4000)};
 function svList(){const a=sv();$('saved').innerHTML=`<option value="">저장한 물건 (${a.length}건)</option>`+a.map((x,i)=>`<option value="${i}">${String(x.name).replace(/</g,'&lt;').slice(0,50)}</option>`).join('')}
@@ -1381,26 +1381,29 @@ async function doSave(ask){const o={};IDS.forEach(i=>{const e=$(i);if(e)o[i]=e.t
   const a=sv(),cur=$('saved').value,def=$('caseIn').value.trim()||'이름 없는 물건';
   let name=!ask&&cur!==''&&a[+cur]?a[+cur].name:prompt('저장할 이름을 적어 주세요',def);if(name===null)return false;name=String(name).trim()||def;   // 11/26: 빌라처럼 처음 저장도 이름을 묻는다 · 11/29: 취소하면 저장 안 함(주석에 묻혀 있던 줄 살림)
   {const k0=a.findIndex(x=>x.name===name);if(k0>=0&&(ask||String(k0)!==cur)&&!(await askYN(`같은 이름 <b>${escYN(name)}</b> 이(가) 이미 있습니다. 덮어쓸까요?`)))return false;}
-  const k=a.findIndex(x=>x.name===name),it={name,o,ts:Date.now()};if(k>=0)a[k]=it;else a.push(it);
+  const k=a.findIndex(x=>x.name===name),it={name,o,ts:Date.now()};if(k>=0)a[k]=it;else a.push(it);setCurTs(it.ts);
   const D=getDel();if(D[name]){delete D[name];localStorage.setItem(DKEY,JSON.stringify(D))}svPut(a);svList();$('saved').value=String(k>=0?k:a.length-1);say(k>=0?`'${name}'에 덮어써서 저장했습니다`:'저장했습니다');}
 $('bSave').onclick=async()=>{if(await doSave(false)===false)return;selNm();takeSnap()};
 $('bSaveAs').onclick=async()=>{if(await doSave(true)===false)return;selNm();takeSnap()};
 // 11/26 대표님(빌라 사고와 같게): 목록에서 고른 물건은 바뀔 때마다 그 물건에 저절로 저장 — '매도가 분석'(빌라 양식)도 물건마다 같이 저장 · 저장 안 한 내용이 있으면 먼저 묻기
-let curNm='';const setCur=n=>{curNm=n;try{localStorage.setItem('aptflip_curnm',n)}catch(e){}};const selNm=()=>{const x=sv()[+$('saved').value];setCur($('saved').value!==''&&x?x.name:'')};
+const setCurTs=t=>{try{localStorage.setItem('aptflip_curts',String(t||0))}catch(e){}};let curNm='';const setCur=n=>{curNm=n;try{localStorage.setItem('aptflip_curnm',n)}catch(e){}};const selNm=()=>{const x=sv()[+$('saved').value];setCur($('saved').value!==''&&x?x.name:'')};
 const gatherO=()=>{const o={};IDS.forEach(i=>{const e=$(i);if(e)o[i]=e.type==='checkbox'?e.checked:e.value});const on=document.querySelector('.cbtn.on');o._c=on?on.dataset.c:'1';if(window.VILLA&&VILLA.get)o._vmk=VILLA.get();return o};
 const vmkHas=()=>{try{const m=(JSON.parse(VILLA.get())||{}).mk||{};return (m.list||[]).length+(m.deals||[]).length>0}catch(e){return false}};
 // 11/26 대표님: 저절로 저장은 '매도가 분석'(빌라 양식) 자료만 — 계산기 칸은 저장 버튼을 눌러야 저장 (조건 바꿔 여러 건 저장하는 흐름 지키기)
-let autoT=0;const autoSave=()=>{clearTimeout(autoT);autoT=setTimeout(()=>{if(!curNm||!window.VILLA||window.__xlBusy)return;const a=sv(),k=a.findIndex(x=>x.name===curNm);if(k<0)return;
-  if(String(a[k].o.caseIn||'').trim()!==String($('caseIn').value||'').trim())return;const v=VILLA.get();if(a[k].o._vmk===v)return;a[k]={name:curNm,o:Object.assign({},a[k].o,{_vmk:v}),ts:Date.now()};svPut(a)},800)};
+let autoT=0;const autoSave=()=>{clearTimeout(autoT);autoT=setTimeout(()=>{if(!curNm||!window.VILLA||window.__xlBusy||window.__loading)return;const a=sv(),k=a.findIndex(x=>x.name===curNm);if(k<0)return;
+  if(String(a[k].o.caseIn||'').trim()!==String($('caseIn').value||'').trim())return;   // 다른 물건 칸이 떠 있으면 절대 쓰지 않음
+  const o={};IDS.forEach(i=>{const e=$(i);if(e)o[i]=e.type==='checkbox'?e.checked:e.value});const on=document.querySelector('.cbtn.on');o._c=on?on.dataset.c:'1';o._vmk=VILLA.get();
+  if(JSON.stringify(o)===JSON.stringify(Object.assign({},a[k].o,o)))return;a[k]={name:curNm,o:Object.assign({},a[k].o,o),ts:Date.now()};setCurTs(a[k].ts);svPut(a)},800)};   // 12/13 근본: 고른 물건은 칸·매도가 분석을 통째로 저장본에 — 화면과 저장본이 갈라질 수 없게
+document.addEventListener('input',autoSave,true);document.addEventListener('change',e=>{if(e.target&&e.target.id!=='saved')autoSave()},true);
 {const _set=Storage.prototype.setItem;Storage.prototype.setItem=function(k,v){_set.call(this,k,v);if(this===localStorage&&k==='aptflip_villa_mk_v1')autoSave()}}
 const snapOf=()=>{const o=gatherO();delete o._vmk;return JSON.stringify(o)};var SNAP=null;function takeSnap(){setTimeout(()=>{SNAP=snapOf()},120)}
 const unsavedWork=()=>{if(SNAP!==null&&snapOf()!==SNAP)return true;const it=curNm&&sv().find(x=>x.name===curNm);if(it&&String(it.o.caseIn||'').trim()===String($('caseIn').value||'').trim())return false;return vmkHas()};
 $('saved').onchange=()=>{const x=sv()[+$('saved').value];if($('saved').value===''||!x)return;
   if(unsavedWork()&&!confirm('지금 화면에 저장하지 않은 내용(계산기 칸·매도가 분석)이 있습니다.\n저장하지 않고 다른 물건을 불러오면 사라집니다. 그래도 불러올까요?\n(취소 → [이 물건 저장]을 먼저 누르세요)')){const k=curNm?sv().findIndex(y=>y.name===curNm):-1;$('saved').value=k>=0?String(k):'';return}
-  if(window.VILLA&&VILLA.set&&x.o._vmk!==undefined)VILLA.set(x.o._vmk);setCur(x.name);   // 예전 저장본(매도가 분석 없음)은 지금 분석을 지우지 않는다
-  if(!('bidDate' in x.o))$('bidDate').value='';   // 12/2: 입찰일 칸 생기기 전 저장본
+  window.__loading=true;if(!('bidDate' in x.o))$('bidDate').value='';   // 12/2: 입찰일 칸 생기기 전 저장본
   Object.entries(x.o).forEach(([i,v])=>{const e=$(i);if(e){if(e.type==='checkbox')e.checked=v;else e.value=v}});
-  const b=document.querySelector(`.cbtn[data-c="${x.o._c||1}"]`);if(b)b.click();run();takeSnap();say('불러왔습니다');};
+  if(window.VILLA&&VILLA.set&&x.o._vmk!==undefined)VILLA.set(x.o._vmk);setCur(x.name);setCurTs(x.ts||0);   // 예전 저장본(매도가 분석 없음)은 지금 분석을 지우지 않는다 · 12/13: 계산기 칸을 먼저 채운 뒤 불러온다(먼저 불러오면 앞 물건의 전용면적·층이 매도가 분석에 덮어써짐)
+  const b=document.querySelector(`.cbtn[data-c="${x.o._c||1}"]`);if(b)b.click();run();takeSnap();setTimeout(()=>{window.__loading=false},300);say('불러왔습니다');};
 $('bDel').onclick=()=>{const k=$('saved').value;if(k===''){say('지울 물건을 먼저 고르세요');return}const a=sv();askYN(`<b>${escYN(a[+k].name)}</b>`,'최종으로 삭제할까요?','예, 삭제').then(y=>{if(!y)return;const D=getDel();D[a[+k].name]=Date.now();localStorage.setItem(DKEY,JSON.stringify(D));a.splice(+k,1);svPut(a);svList();say('지웠습니다');})};   // 12/01 점검: 규칙 10 — askYN '최종으로 삭제할까요?'
 $('bBak').onclick=()=>{const a=sv();if(!a.length){alert('저장한 물건이 없습니다.');return}const d=new Date(),nm=`단타계산기_저장목록_${String(d.getFullYear()).slice(2)}${String(d.getMonth()+1).padStart(2,'0')}${String(d.getDate()).padStart(2,'0')}.json`;
   const x=document.createElement('a');x.href=URL.createObjectURL(new Blob([JSON.stringify({app:'apt-flip-calc',items:a},null,1)],{type:'application/json'}));x.download=nm;x.click();setTimeout(()=>URL.revokeObjectURL(x.href),2000);say(`${a.length}건을 '${nm}' 파일로 내려받았습니다`);};
@@ -1483,6 +1486,12 @@ async function xlMulti(pick){
 }
 setTimeout(takeSnap,400);   // 처음 열 때 기준
 svList(); { const n=localStorage.getItem('aptflip_curnm')||'', k=sv().findIndex(x=>x.name===n); if(k>=0){curNm=n;$('saved').value=String(k)} }   // 11/26: 새로고침해도 고른 물건 기억 (저절로 저장 이어짐)
+// 12/13 대표님: 다른 곳(PC 정리·휴대폰)에서 고친 저장본이 화면보다 새것이면, 열 때 저장본을 띄운다 (예전 화면이 남아 1.55억이 보이던 것)
+function curFresh(force){if(!window.VILLA||document.readyState!=='complete'){window.addEventListener('load',()=>setTimeout(()=>curFresh(force),0),{once:true});return}   // 매도가 분석 탭이 준비된 뒤에만
+  const k=curNm?sv().findIndex(x=>x.name===curNm):-1;if(k<0)return;const it=sv()[k];if(!force&&(it.ts||0)<=+(localStorage.getItem('aptflip_curts')||0))return;
+  $('saved').value=String(k);SNAP=snapOf();$('saved').onchange();}
+// 12/13 근본: 열 때 = 고른 물건 저장본을 통째로 (칸·매도가 분석). 화면 기억(작업 칸)은 쓰지 않는다
+setTimeout(()=>curFresh(true),0);
 srvPull();   // 11/26: 서버에 둔 저장 목록과 합치기
 // 11/18 대표님: 매도가 분석 [아파트|빌라] — 결과는 '넣기'로 계산기 예상 매도가에
 function mkType(k){try{localStorage.setItem('aptflip_mktype',k)}catch(e){}document.querySelectorAll('.mkT').forEach(b=>b.classList.toggle('pri',b.dataset.t===k));$('mkApt').style.display=k==='apt'?'':'none';$('mkVilla').style.display=k==='villa'?'':'none';$('aptUse').style.display=k==='apt'?'':'none';}
@@ -1532,7 +1541,7 @@ function mainRender(){
   $('sellNote').innerHTML=recH||(sIn?'':isFinite(sale)?`자동 ${fmt(sale)} (매도가 분석)`:"매도가 분석 탭 '넣기'");
   OTHER=wageBaseM(Math.max(0,v('otherInc')));
   if((F.auto)) $('acq').value=acqAuto(bid);
-  const pre=preFee(loan,hm), pm=v('preMon'); set('oPre',pre>0&&pre<10?pre.toFixed(1):w(pre)); $('oPreN').textContent=pre>0?`대출 × ${v('preR')}% × ${Math.max(0,pm-hm)}/${pm}`:`${pm}개월 지나 없음`;   // 11/28 대표님: 1만 미만은 0.6처럼 소수로
+  const pre=preFee(loan,hm), pm=v('preMon'); set('oPre',pre>0&&pre<10?pre.toFixed(1):w(pre)); $('oPreN').textContent=pre>0?`대출 × ${v('preR')}% × ${Math.max(0,pm-hm)}/${pm}`:(loan>0?`${pm}개월 지나 없음`:'대출 없음');   // 12/13 대표님: 대출 없는데 '6개월 지나 없음'은 이상   // 11/28 대표님: 1만 미만은 0.6처럼 소수로
   const ok=bid>0&&isFinite(sale)&&sale>0, r=ok?pl(sale,bid,+$('acq').value,oth+int+pre,'biz'):null;
   const acq=r?r.acq:bid*(+$('acq').value)/100;
   set('oAcq',w(acq)); $('oAcqN').textContent=`입찰가 × ${$('acq').value}%`+(F.hv?' (중과)':'')+(F.corp?' · 법인':''); set('oReg',w(reg)); set('oLegal',w(legal));
