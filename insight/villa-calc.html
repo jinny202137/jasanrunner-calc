@@ -614,6 +614,7 @@ const DEALS_64687 = [["공감지음27 6층 (가락동 27-2, 2022 준공)", 72000
   .map(([n, p, a, d]) => ({n: n + " · 디스코", p, a, d, adj: 0, src: "rt"}));
 const MK = () => { if (!S.mk) S.mk = /50496/.test(String(S.caseNo).replace(/\s/g, "")) ? JSON.parse(JSON.stringify(SEED_50496)) : JSON.parse(JSON.stringify(MK0));
   if (/64687/.test(String(S.caseNo).replace(/\s/g, "")) && !S.mk.seed64687 && !(S.mk.deals || []).length) { S.mk.deals = JSON.parse(JSON.stringify(DEALS_64687)); S.mk.seed64687 = 1; localStorage.setItem(KEY, JSON.stringify(S)); }
+  if (!Array.isArray(S.mk.deals)) S.mk.deals = []; if (!Array.isArray(S.mk.list)) S.mk.list = [];   // 12/13: 실거래 없이 저장한 물건(망원·삼선)을 불러오면 화면 그리다 멈춰 앞 물건 값이 남던 것
   return S.mk; };
 const isB = f => /^(B|지)/i.test(String(f || "").trim());
 // 준공을 모르는 네이버 매물 — 사쿠짱이 디스코에서 지번·건물명으로 확인한 준공 (11/3). [동, 지번 또는 건물명, 준공]
