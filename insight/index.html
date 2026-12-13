@@ -46,13 +46,14 @@ iframe{flex:1;width:100%;border:0;background:var(--bg)}
 </div>
 <script>
 const TOOLS=[
-  {id:'map', grp:'1. 투자 방향 · 예산', name:'내 투자 나침반', url:''},
-  {id:'budget', grp:'1. 투자 방향 · 예산', name:'투자 예산 분석기', title:'내 투자금으로 얼마짜리 살 수 있나', url:''},
+  {id:'map', grp:'1. 투자 방향 · 예산', name:'내 투자 나침반', url:'invest-map.html'},
+  {id:'budget', grp:'1. 투자 방향 · 예산', name:'투자 예산 분석기', title:'내 투자금으로 얼마짜리 살 수 있나', url:'budget-calc.html'},
   {id:'villa', grp:'2. 부동산 수익률 계산기', name:'[경매] 빌라 낙찰 계산기',        url:'villa-calc.html'},
   {id:'dagagu', grp:'2. 부동산 수익률 계산기', name:'[경매] 다가구·원룸 낙찰 계산기', url:'dagagu-calc.html'},
   {id:'apt', grp:'2. 부동산 수익률 계산기', name:'[경매] 매매사업자 단타 계산기', title:'소액 아파트/빌라 단타 계산기 (매매사업자용)', url:'apt-flip-calc.html'},
   {id:'dsr', grp:'3. 세금 · 대출 계산', name:'DSR 대출 한도 계산', url:'dsr-calc.html'},
-  {id:'reg', grp:'4. 참고 자료', name:'규제지역 한눈에 보기', url:'reg-area.html'},
+  {id:'reg', grp:'4. 입지 / 시세 자료', name:'규제지역 한눈에 보기', url:'reg-area.html'},
+  {id:'volume', grp:'4. 입지 / 시세 자료', name:'잘 팔리는 동네 랭킹', title:'잘 팔리는 동네 랭킹 (빌라·다가구 실거래)', url:'volume.html'},   // 12/14 대표님
 ];
 const nav=document.getElementById('nav');
 let lastG='';nav.innerHTML=TOOLS.map((t,i)=>{const g=t.grp||'낙찰 계산기';const head=g!==lastG?`<div class="grp"${lastG?' style="margin-top:12px"':''}>${g}</div>`:'';lastG=g;return head+`<button class="tool" data-id="${t.id}"><span class="num">${i+1}</span><b>${t.name}</b></button>`;}).join('');
