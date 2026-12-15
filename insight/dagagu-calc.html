@@ -342,8 +342,9 @@ const DEF = {caseNo: "2025타경103026", addr: "서울 관악구 신림동 다�
   region: "서울(조정대상지역)", pub: "2억 초과", own: "무주택", homeA: 0, bizA: 0, bigA: 0, landA: 135.54,
   ltype: "개인 주택담보대출", apR: 80, bidR: 80, basis: "자동 (둘 중 낮은 쪽)", ltvAuto: "예", bang: "있음", cap: "적용", ltvs: [50, 60, 70, 75, 80, 85], ltvMain: 2, tLtvs: [60, 70, 75, 80, 85, 90], rate: 5.5, target: 10,
   exempt: "예", live: "예", gov: "아니오", biz: "아니오", other: 0, liveY: "", basic: 2.5e6, cgtHomeA: null, cgtBizA: null, months: 36, legal: 8e5, evict: 0, repair: 0, dues: 0, capex: 0, feeR: 0, regR: 0.2, bizR: 4.6, cmpPy: 5.241e7, keep: 80, pubP: 0, otherInc: 0, cgtAllHome: false, park: "", parkNote: "", elev: "", elevNote: "", zone: "", useDate: "", pubYM: "", floors: ""};
-const SETS = {"2612dg": "12월 물건 추천 다가구"}, SET = (() => { const v = new URLSearchParams(location.search).get("set") || ""; return SETS[v] ? v : ""; })(), SX = SET ? "_" + SET : "";   // 12/16 대표님: 추천 물건 전용 묶음(?set=) — 저장 목록·화면 상태를 전체 계산기와 따로 둔다
+const SETS = {"2612dg": "12월 물건 추천 다가구"}, SET = (() => { const v = window.__FORCESET || new URLSearchParams(location.search).get("set") || ""; return SETS[v] ? v : ""; })(), SX = SET ? "_" + SET : "";   // 12/16 대표님: 추천 물건 전용 묶음(?set=) — 저장 목록·화면 상태를 전체 계산기와 따로 둔다
 const KEY = "jasanrunner_dagagu_calc_v1" + SX, LKEY = "jasanrunner_dagagu_list_v1" + SX;
+if (SET && window.__SEED) { try { if (localStorage.getItem(LKEY + "_seedv") !== String(window.__SEEDV)) { localStorage.setItem(LKEY, JSON.stringify(window.__SEED)); localStorage.setItem(LKEY + "_seedv", String(window.__SEEDV)); } } catch (e) {} }   // 12/16: 깃허브용 — 추천 저장본을 화면에 넣어 둠(서버 없이)
 // 11/10 대표님: 방마다 보증금·월세 따로 — 종류별 개수만큼 list 칸, 옛 저장본(d·r 하나)은 그 금액으로 칸을 채움
 const nrmRoom = x => { const z = v => +String(v ?? 0).replace(/,/g, "") || 0, n = Math.max(0, Math.round(z(x.n))); x.n = n; if (!Array.isArray(x.list)) x.list = Array.from({length: n}, () => ({d: z(x.d), r: z(x.r)}));   // num 은 아래에서 정의돼 여기선 못 씀
   while (x.list.length < n) x.list.push({d: 0, r: 0}); x.list.length = n; return x; };
@@ -377,6 +378,7 @@ const BOVR = () => S.bangRm !== undefined && S.bangRm !== null && S.bangRm !== "
 const LTYPE = ["개인 주택담보대출", "사업자 대출 · 근저당", "사업자 대출 · 신탁"];   // 11/19 대표님: 사업자 대출 = 대출상담사 11/19 문자 (근린주택)
 const AR = () => num(S.apR) || 80, BR = () => num(S.bidR) || 80;
 const BIZL = () => String(S.ltype || "").startsWith("사업자"), TRUST = () => S.ltype === "사업자 대출 · 신탁";
+const LP = l => BIZL() ? (AR() === BR() ? BR() : `${AR()}·${BR()}`) : l;   // 12/16 대표님: 사업자 대출(신탁·근저당)은 위 비율 칸(기본 80%)으로 계산 — 제목의 %도 그 값으로
 const GUNRIN = () => num(S.bizA) > num(S.homeA) && num(S.bizA) > 0;   // 11/26 대표님: 근생 면적이 주택보다 조금이라도 크면 근린주택 → 사업자 대출
 function bizLoan(bid, rooms) { const g = bangOn() ? bangAmt() * BN(rooms) : 0, a = S.appr > 0 ? S.appr * AR() / 100 - g : Infinity, b = bid * BR() / 100; const L = Math.min(a, b);
   const t = S.appr > 0 ? `감정가 × ${AR()}%${g ? ` − 소액보증금 ${won(g)}만 (방 ${BN(rooms)}개)` : ""} = ${won(Math.max(0, a))}만 / 낙찰가 × ${BR()}% = ${won(b)}만 → 적은 쪽 ${won(Math.max(0, L))}만${L <= 0 ? " → 대출 0, 신탁 검토" : ""}` : `낙찰가 × ${BR()}% = ${won(b)}만 (감정가 없음)`;
@@ -623,7 +625,7 @@ function render() {
       OUT(t.biz ? "종합소득세 (매매사업자)" : "양도소득세", ex ? "0 (비과세)" : won(t.tax), t.biz ? "연봉과 합산해 늘어난 세금만" : "") +
       OUT("지방소득세", ex ? "0 (비과세)" : won(t.local), (t.biz ? "종합소득세" : "양도소득세") + " × 10%") +
       OUT("세금 합계", ex ? "0 (비과세)" : won(t.taxAll), "근사치 · 세무사 확인", "b"); })() +
-    H("⑧ 결과 (1) 임대 수익", `· 대출 ${L0}% 기준 · 금액 단위: 만원`) +   // 11/28 대표님: 결론 = (1) 임대 수익 · (2) 매도 차익
+    H("⑧ 결과 (1) 임대 수익", `· 대출 ${LP(L0)}% 기준 · 금액 단위: 만원`) +   // 11/28 대표님: 결론 = (1) 임대 수익 · (2) 매도 차익
     OUT("월세 총액", won(c.rent)) + OUT("순수익 (월)", won(c.mNet), "월세 총액 − 대출이자", "", c.mNet < 0) +
     OUT("순수익 (연간)", won(c.yNet), "", "b", c.yNet < 0) +
     OUT("수익률 (연간)", roiTxt(c), "순수익(연) ÷ 실투자금 · " + (c.hit ? "목표 달성 ✅" : "목표 미달 ⚠️"), "b p", !c.mupi && c.roi < 0) +
@@ -648,7 +650,7 @@ function render() {
     [["주택분 취득세율", a], ["주택분 지방교육세", e], ["주택분 농어촌특별세", n]].map(([k, v]) => `<tr><td class="k">${k}</td><td class="v">${v}%</td></tr>`).join("") +
     AS("bizR", "근생분 취득세율 (4.6%)", true) + AS("regR", "등기 비용 비율", true) + AS("basic", "양도 기본공제") + `<tr><td class="k">지방소득세율 (양도세의 10%)</td><td class="v">10%</td></tr>` + `<tr><td class="k">중도상환수수료율 (${preRate()[1] === 6 ? "6개월" : "3년"} 기준)</td><td class="v">${preRate()[0]}%</td></tr>` +
     (() => { const amt = sellOf(c).amt; return `<tr><td class="k">중개수수료율 (팔 때 · 자동)</td><td class="v">${amt ? (sellBrk(amt) / amt * 100).toFixed(1) + "%" : "-"}</td></tr>`; })() + `</table>`;
-  sumBox.innerHTML = `<table class="t sum"><tr><th colspan="2">한눈에 보기 <small>(만원 · 대출 ${L0}%)</small>${S.caseNo ? ` <small>· ${esc(S.caseNo)}</small>` : ""}</th></tr>` +
+  sumBox.innerHTML = `<table class="t sum"><tr><th colspan="2">한눈에 보기 <small>(만원 · 대출 ${LP(L0)}%)</small>${S.caseNo ? ` <small>· ${esc(S.caseNo)}</small>` : ""}</th></tr>` +
     // 11/26 대표님: 빌라 계산기와 같게 — ① 임대 수익 · ② 매도 차익 따로 (합치지 않음)
     (() => { const r = (k, v) => `<tr><td class="k"><b>${k}</b></td><td class="v ${v < 0 ? "neg" : ""}">${won(v)}<small>${eok(v)}</small></td></tr>`;
       const gap = sellOf(c).net, tx = taxOf(c);   // 세전 · 세후
@@ -1287,6 +1289,8 @@ async function srvPull() { const k = mkTok(); if (!k) return;
     for (const key of new Set([...Object.keys(R), ...Object.keys(L)])) { const a = R[key], b = L[key], it = !a ? b : !b ? a : ((b.savedTs || 0) >= (a.savedTs || 0) ? b : a);
       if (dels[key] && (it.savedTs || 0) <= dels[key]) continue; M[key] = it; }
     localStorage.setItem(DKEY, JSON.stringify(dels)); localStorage.setItem(LKEY, JSON.stringify(M)); fillSaved(saved.value); srvPush();
+    // 12/16 대표님: 열려 있는 물건의 저장본이 더 새것이면(사쿠짱이 서버에서 고침) 화면도 그 저장본으로 — F5만으로 브리핑과 같아지게
+    const nm = S.saveName, nw = nm && M[nm]; if (nw && (nw.savedTs || 0) > (S.savedTs || 0) && !unsavedWork()) { S = fresh(nw); S.saveName = nm; save(); render(); takeSnap(); say("저장본이 새로 바뀌어 다시 불러왔습니다"); }
   } catch (e) {} }
 const say = t => { msg.textContent = t; clearTimeout(say.t); say.t = setTimeout(() => msg.textContent = "", 3000); };
 function fillSaved(sel) { const L = getList(), ks = Object.keys(L);
@@ -1528,7 +1532,7 @@ function xCmpBidSheet(wb, name, st) { withS(st, () => { const L0 = S.ltvs[S.ltvM
   ws.columns = [{width: 2}, {width: 26}].concat(Array.from({length: 9}, () => ({width: 14})));
   const put = (r, vals, o = {}) => vals.forEach((v, j) => { const c = ws.getRow(r).getCell(j + 2); c.value = v; c.font = {name: "맑은 고딕", size: 10, bold: !!(o.b || o.hd), color: {argb: o.hd ? "FFFFFFFF" : "FF000000"}};
     if (o.hd) c.fill = xFill(XC.navy); else if (o.fill) c.fill = xFill(o.fill); c.border = xBorder; c.alignment = {horizontal: j ? "center" : "left", vertical: "middle"}; if (typeof v === "number") c.numFmt = j === 8 && !o.hd ? XF.pct : XF.won; });
-  const t = ws.getCell("B1"); t.value = `입찰가별 수익률 비교 — ${S.saveName || S.caseNo || ""} · 대출 ${L0}% · 금액 단위: 만원`; t.font = {name: "맑은 고딕", bold: true, size: 14, color: {argb: XC.navy}};
+  const t = ws.getCell("B1"); t.value = `입찰가별 수익률 비교 — ${S.saveName || S.caseNo || ""} · 대출 ${LP(L0)}% · 금액 단위: 만원`; t.font = {name: "맑은 고딕", bold: true, size: 14, color: {argb: XC.navy}};
   ws.getCell("B2").value = isFinite(D.maxB) ? `현재 예상 매도가 ${Math.round(D.sellA / 1e4).toLocaleString()}만원으로 ${D.tgt.toLocaleString()}만원 남기는 최고 입찰가 → ${Math.round(D.maxB / 1e4).toLocaleString()}만원` : "";
   put(3, [S.appr ? "감정가 대비" : "내 입찰가 대비", "입찰가", "취득세", "총 매입비용", "대출금", "실투자금", "순수익(월)", "순수익(연)", "수익률", "목표"], {hd: 1});
   D.rows.forEach(([l, b, cl], i) => { const x = calc(b, L0), m = v => Math.round(v / 1e4 * 10) / 10;
