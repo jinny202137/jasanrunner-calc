@@ -342,7 +342,8 @@ const DEF = {caseNo: "2025타경103026", addr: "서울 관악구 신림동 다�
   region: "서울(조정대상지역)", pub: "2억 초과", own: "무주택", homeA: 0, bizA: 0, bigA: 0, landA: 135.54,
   ltype: "개인 주택담보대출", apR: 80, bidR: 80, basis: "자동 (둘 중 낮은 쪽)", ltvAuto: "예", bang: "있음", cap: "적용", ltvs: [50, 60, 70, 75, 80, 85], ltvMain: 2, tLtvs: [60, 70, 75, 80, 85, 90], rate: 5.5, target: 10,
   exempt: "예", live: "예", gov: "아니오", biz: "아니오", other: 0, liveY: "", basic: 2.5e6, cgtHomeA: null, cgtBizA: null, months: 36, legal: 8e5, evict: 0, repair: 0, dues: 0, capex: 0, feeR: 0, regR: 0.2, bizR: 4.6, cmpPy: 5.241e7, keep: 80, pubP: 0, otherInc: 0, cgtAllHome: false, park: "", parkNote: "", elev: "", elevNote: "", zone: "", useDate: "", pubYM: "", floors: ""};
-const KEY = "jasanrunner_dagagu_calc_v1", LKEY = "jasanrunner_dagagu_list_v1";
+const SETS = {"2612dg": "12월 물건 추천 다가구"}, SET = (() => { const v = new URLSearchParams(location.search).get("set") || ""; return SETS[v] ? v : ""; })(), SX = SET ? "_" + SET : "";   // 12/16 대표님: 추천 물건 전용 묶음(?set=) — 저장 목록·화면 상태를 전체 계산기와 따로 둔다
+const KEY = "jasanrunner_dagagu_calc_v1" + SX, LKEY = "jasanrunner_dagagu_list_v1" + SX;
 // 11/10 대표님: 방마다 보증금·월세 따로 — 종류별 개수만큼 list 칸, 옛 저장본(d·r 하나)은 그 금액으로 칸을 채움
 const nrmRoom = x => { const z = v => +String(v ?? 0).replace(/,/g, "") || 0, n = Math.max(0, Math.round(z(x.n))); x.n = n; if (!Array.isArray(x.list)) x.list = Array.from({length: n}, () => ({d: z(x.d), r: z(x.r)}));   // num 은 아래에서 정의돼 여기선 못 씀
   while (x.list.length < n) x.list.push({d: 0, r: 0}); x.list.length = n; return x; };
@@ -657,6 +658,7 @@ function render() {
         `<tr><td class="k"><b>운영 순수익률 (이자 뺀 후)</b></td><td class="v">${roiTxt(c)} <small>${c.hit ? "목표 달성 ✅" : "목표 미달 ⚠️"}</small></td></tr>` +
         `<tr><td class="k"><b>목표 ${S.target}% 상한 입찰가</b></td><td class="v">${cap ? won(cap) : "-"}<small>${cap ? eok(cap) : "목표 안 나옴"}</small></td></tr>` +
         `<tr><th colspan="2" class="sub">② 매도 차익 <small>· 팔아서 남는 돈</small></th></tr>` +
+        r("예상 매도가 <small>(팔리는 가격)</small>", sellOf(c).amt || 0) +   // 12/16 대표님: 단타 계산기처럼 한눈에 보기에 예상 매도가
         r("순수익 (세전)", gap) + r("순수익 (세후)", tx.net) + `<tr><td class="k"><b>연 수익률 (1년 기준)</b></td><td class="v">${pct(tx.yr)}</td></tr>` ; })() + `</table>` +
     `<div class="fine">※ 참고용 계산입니다. 대출·세금은 은행·세무사 확인이 필요합니다.</div>`;
   // 대출비율별 수익률 (대표님 계산표 '2. 대출 시나리오'와 같은 줄 순서)
@@ -1277,10 +1279,10 @@ const getList = () => { const L = JSON.parse(localStorage.getItem(LKEY) || "{}")
 // 저장 목록을 PC 서버에도 같이 둔다 (접속 키가 있을 때만 — 다른 브라우저에서 열어도 그대로)
 const DKEY = LKEY + "_deleted", getDel = () => JSON.parse(localStorage.getItem(DKEY) || "{}");
 const srvPush = () => { const k = mkTok(); if (!k) return; const body = Object.assign({}, getList(), {__deleted: getDel()});
-  fetch("/api/calc-saves?c=dagagu", {method: "POST", headers: {"X-Sakku-Token": k, "Content-Type": "application/json"}, body: JSON.stringify(body)}).catch(() => {}); };
+  fetch("/api/calc-saves?c=dagagu" + SX, {method: "POST", headers: {"X-Sakku-Token": k, "Content-Type": "application/json"}, body: JSON.stringify(body)}).catch(() => {}); };
 const putList = L => { localStorage.setItem(LKEY, JSON.stringify(L)); srvPush(); };
 async function srvPull() { const k = mkTok(); if (!k) return;
-  try { const R = await (await fetch("/api/calc-saves?c=dagagu", {headers: {"X-Sakku-Token": k}})).json(); if (!R || R.ok === false || R.error) return;
+  try { const R = await (await fetch("/api/calc-saves?c=dagagu" + SX, {headers: {"X-Sakku-Token": k}})).json(); if (!R || R.ok === false || R.error) return;
     const dels = Object.assign({}, R.__deleted || {}, getDel()); delete R.__deleted; const L = getList(), M = {};
     for (const key of new Set([...Object.keys(R), ...Object.keys(L)])) { const a = R[key], b = L[key], it = !a ? b : !b ? a : ((b.savedTs || 0) >= (a.savedTs || 0) ? b : a);
       if (dels[key] && (it.savedTs || 0) <= dels[key]) continue; M[key] = it; }
@@ -1589,6 +1591,7 @@ const set=id=>{const b=document.querySelector('.tabs button[data-p="'+id+'"]'),p
   T.textContent=b?b.textContent.trim():"";X.innerHTML=D[id]||(it&&it.s?it.s.innerHTML:"");if(it){it.h.style.display="none";if(it.s)it.s.style.display="none"}if(LG)LG.style.display=id==="p-calc"?"":"none"};
 document.querySelectorAll(".tabs button").forEach(b=>b.addEventListener("click",()=>setTimeout(()=>set(b.dataset.p),0)));
 const on=document.querySelector(".tabs button.on");set(on&&on.dataset.p||"p-calc");})();</script>
+<script>if (SET) { document.title = SETS[SET] + " — 다가구 낙찰 계산기"; const h = document.querySelector("header.pghd"); if (h) { const b = document.createElement("div"); b.style.cssText = "margin:0 0 10px;padding:8px 16px;border-radius:10px;background:#fff4e8;border:1px solid #f3c79a;color:#b4520f;font-weight:800;font-size:18px"; b.textContent = SETS[SET] + " (추천 물건 전용 — 여기서 지워도 전체 계산기에는 남아 있음)"; h.insertBefore(b, h.firstChild); } }</script>
 </body>
 </html>
 
